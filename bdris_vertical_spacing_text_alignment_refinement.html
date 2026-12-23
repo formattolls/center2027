@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>বাংলা ডকুমেন্ট অটো-ফিল স্টুডিও</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts for Bengali & English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Baloo+Da+2:wght@400;500;600;700&family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --doc-font: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+      --wm-opacity: 0.28;
+      --primary-wm-opacity: 0.24;
+      --primary-wm-size: 89mm;
+      --ssc-wm-opacity: 0.14;
+      --bdris-wm-opacity: 0.24;
+      --bdris-wm-color: #0F7347;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      background-color: #eef2f6;
+      color: #0f172a;
+    }
+
+    /* A4 Document Paper Styling */
+    .a4-paper {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.14);
+      position: relative;
+      box-sizing: border-box;
+      padding: 12mm;
+      margin: 0 auto;
+      overflow: hidden;
+      font-family: var(--doc-font) !important;
+      color: #000000;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .a4-paper * {
+      font-family: var(--doc-font) !important;
+    }
+
+    /* Outer Solid Black Border */
+    .cert-outer-border {
+      border: 1.8px solid #111111;
+      min-height: 273mm;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 7mm 10mm 6mm 10mm;
+      box-sizing: border-box;
+      background: transparent;
+      z-index: 2;
+    }
+
+    /* Centered Guilloche Watermark Layer */
+    .watermark-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .watermark-inner {
+      width: 155mm;
+      height: 155mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: var(--wm-opacity);
+      transform: translateY(4mm);
+    }
+
+    .watermark-inner img,
+    .watermark-inner svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Registration Number 17-Box Grid */
+    .digit-boxes {
+      display: inline-flex;
+      border-top: 1.2px solid #000;
+      border-bottom: 1.2px solid #000;
+      border-left: 1.2px solid #000;
+      background: rgba(255, 255, 255, 0.88);
+      vertical-align: middle;
+    }
+
+    .digit-box {
+      width: 6.2mm;
+      height: 6.8mm;
+      border-right: 1.2px solid #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .reg-book-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 10mm;
+      height: 6.8mm;
+      border: 1.2px solid #000;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 0 2mm;
+      font-size: 13.5px;
+      font-weight: 700;
+      vertical-align: middle;
+      margin-left: 2mm;
+    }
+
+    /* Mobile responsive preview scaling */
+    .preview-scroll {
+      overflow-x: auto;
+      padding: 1rem;
+    }
+
+    /* Toast Notification */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* ========== TAB 4: EPI IMMUNIZATION CARD (CHILD) STYLES ========== */
+    .epi-sheet {
+      width: 280mm;
+      max-width: 100%;
+      background: #FFEE58;
+      color: #111111;
+      border: 1.5px solid #D4BC22;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.16);
+      margin: 0 auto 1.5rem auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      box-sizing: border-box;
+      font-family: var(--doc-font) !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .epi-sheet * {
+      font-family: var(--doc-font) !important;
+      box-sizing: border-box;
+    }
+
+    .epi-panel {
+      padding: 6mm 6.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background: linear-gradient(180deg, #FFF176 0%, #FFEE58 100%);
+    }
+
+    .epi-panel:first-child {
+      border-right: 1.5px dashed #9E8F1A;
+    }
+
+    .epi-banner {
+      background: #D91E18;
+      color: #FFFFFF;
+      text-align: center;
+      font-weight: 700;
+      padding: 4.5px 8px;
+      border-radius: 3px;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+
+    .epi-alert-box {
+      background: #E52421;
+      color: #FFFFFF;
+      padding: 6px 8px;
+      border-radius: 3px;
+      font-size: 10.5px;
+      line-height: 1.38;
+      text-align: justify;
+    }
+
+    .epi-blue-pill {
+      background: #142F7A;
+      color: #FFFFFF;
+      text-align: center;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 4.5px 16px;
+      border-radius: 9999px;
+      display: inline-block;
+      margin: 6px auto 0 auto;
+    }
+
+    .epi-disease-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 4px;
+      background: #D91E18;
+      color: #FFFFFF;
+      font-size: 11px;
+    }
+
+    .epi-disease-table td {
+      border: 1px solid #FF8A80;
+      padding: 2.5px 5px;
+      vertical-align: middle;
+    }
+
+    .epi-chk {
+      width: 13px;
+      height: 13px;
+      background: #FFFFFF;
+      border: 1px solid #8E0E0A;
+      display: inline-block;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .epi-field-line {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      font-size: 11.5px;
+      margin-bottom: 5px;
+    }
+
+    .epi-dotted {
+      flex: 1;
+      border-bottom: 1px dotted #1A1A1A;
+      min-height: 15px;
+      padding: 0 3px;
+      font-weight: 600;
+      color: #111111;
+    }
+
+    .epi-due-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 10.5px;
+      line-height: 1.3;
+    }
+
+    .epi-due-table th,
+    .epi-due-table td {
+      border: 1px solid #1A1A1A;
+      padding: 4px 5px;
+      vertical-align: top;
+      background: #FFF176;
+    }
+
+    .epi-due-table th {
+      background: #FDD835;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .epi-track-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 10.5px;
+      text-align: center;
+    }
+
+    .epi-track-table th,
+    .epi-track-table td {
+      border: 1px solid #1A1A1A;
+      padding: 3px 3px;
+      vertical-align: middle;
+    }
+
+    .epi-track-table th {
+      background: #FDD835;
+      font-weight: 700;
+    }
+
+    .epi-cell-active {
+      background: #FFF176;
+      height: 13mm;
+      font-size: 9.5px;
+      line-height: 1.25;
+      color: #111111;
+      font-weight: 600;
+    }
+
+    .epi-cell-gray {
+      background: #B8B598 !important;
+      height: 13mm;
+    }
+
+    /* ========== TAB 5: PRIMARY SCHOOL CERTIFICATE (প্রত্যয়নপত্র) STYLES ========== */
+    .primary-cert-sheet {
+      width: 297mm;
+      max-width: 100%;
+      min-height: 210mm;
+      background: #f5df9c;
+      padding: 9mm;
+      margin: 0 auto;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.16);
+      box-sizing: border-box;
+      position: relative;
+      font-family: var(--doc-font) !important;
+      color: #1c1917;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .primary-cert-sheet * {
+      font-family: var(--doc-font) !important;
+      box-sizing: border-box;
+    }
+
+    .primary-cert-inner {
+      border: 4px solid #9e6b43;
+      outline: 2px dashed #c49a6c;
+      outline-offset: -3px;
+      background-color: #fdf6e3;
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.65) 0%, rgba(245, 223, 156, 0.18) 100%),
+        repeating-linear-gradient(0deg, rgba(158, 107, 67, 0.03) 0px, rgba(158, 107, 67, 0.03) 1px, transparent 1px, transparent 7px),
+        repeating-linear-gradient(90deg, rgba(158, 107, 67, 0.025) 0px, rgba(158, 107, 67, 0.025) 1px, transparent 1px, transparent 10px);
+      min-height: 192mm;
+      padding: 7mm 12mm 9mm 12mm;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .primary-wm-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 24mm;
+      pointer-events: none;
+      z-index: 1;
+      opacity: var(--primary-wm-opacity);
+      mix-blend-mode: multiply;
+    }
+
+    .primary-wm-layer img,
+    .primary-wm-layer svg {
+      width: var(--primary-wm-size);
+      max-width: 136mm;
+      height: auto;
+      max-height: 136mm;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .primary-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 174mm;
+    }
+
+    .primary-dotted {
+      display: inline-block;
+      border-bottom: 1.5px dotted #3a2e25;
+      min-height: 1.25em;
+      padding: 0 6px;
+      font-weight: 600;
+      color: #111111;
+      text-align: center;
+      line-height: 1.2;
+      vertical-align: bottom;
+    }
+
+    /* ========== TAB 6: SSC CERTIFICATE (DHAKA BOARD) STYLES ========== */
+    .ssc-cert-sheet {
+      width: 297mm;
+      max-width: 100%;
+      min-height: 210mm;
+      background: #f9f6ee;
+      padding: 6.5mm;
+      margin: 0 auto;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.16);
+      box-sizing: border-box;
+      position: relative;
+      font-family: 'Times New Roman', Georgia, serif !important;
+      color: #1c1a17;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .ssc-cert-sheet * {
+      font-family: 'Times New Roman', Georgia, serif !important;
+      box-sizing: border-box;
+    }
+
+    .ssc-ornate-border {
+      position: relative;
+      width: 100%;
+      min-height: 197mm;
+      padding: 4.5mm;
+      border: 2.5px solid #4b433d;
+      background:
+        repeating-linear-gradient(45deg, rgba(75, 67, 61, 0.12) 0px, rgba(75, 67, 61, 0.12) 2px, transparent 2px, transparent 6px),
+        repeating-linear-gradient(-45deg, rgba(75, 67, 61, 0.12) 0px, rgba(75, 67, 61, 0.12) 2px, transparent 2px, transparent 6px),
+        #f2ede0;
+      box-sizing: border-box;
+    }
+
+    .ssc-inner-frame {
+      position: relative;
+      width: 100%;
+      min-height: 187mm;
+      border: 2px double #4b433d;
+      background: #f9f6ee;
+      padding: 6mm 14mm 5mm 14mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .ssc-wm-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: var(--ssc-wm-opacity);
+      display: block;
+    }
+
+    .ssc-wm-layer svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .ssc-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 175mm;
+    }
+
+    .ssc-baseline {
+      display: inline-block;
+      border-bottom: 1px solid #3c3631;
+      padding: 0 8px;
+      font-weight: 600;
+      color: #111111;
+    }
+
+    /* ========== TAB 7: BDRIS BILINGUAL BIRTH REGISTRATION (STRICTLY 1 A4 PORTRAIT PAGE) ========== */
+    .bdris-sheet {
+      width: 210mm;
+      height: 297mm;
+      max-height: 297mm;
+      background: #ffffff;
+      color: #111827;
+      padding: 10.5mm 12mm 10mm 12mm;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      margin: 0 auto;
+      font-family: var(--doc-font), 'Noto Sans Bengali', 'Hind Siliguri', sans-serif !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .bdris-sheet * {
+      font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif !important;
+      box-sizing: border-box;
+    }
+
+    .bdris-sheet .bdris-en {
+      font-family: 'Inter', Arial, Helvetica, sans-serif !important;
+    }
+
+    .bdris-sheet svg text,
+    .bdris-sheet svg textPath {
+      font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif !important;
+    }
+
+    .bdris-wm-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 1;
+      opacity: var(--bdris-wm-opacity);
+      padding-top: 24mm;
+    }
+
+    .bdris-wm-inner {
+      width: 138mm;
+      height: 138mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bdris-wm-inner img,
+    .bdris-wm-inner svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .bdris-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .bdris-barcode {
+      width: 50mm;
+      height: 8.5mm;
+      background: repeating-linear-gradient(
+        90deg,
+        #111111 0px, #111111 1.9px,
+        transparent 1.9px, transparent 3.2px,
+        #111111 3.2px, #111111 4.4px,
+        transparent 4.4px, transparent 6.5px,
+        #111111 6.5px, #111111 8.6px,
+        transparent 8.6px, transparent 10px,
+        #111111 10px, #111111 11.2px,
+        transparent 11.2px, transparent 13.8px
+      );
+    }
+
+    .bdris-grid-row {
+      display: grid;
+      grid-template-columns: 35mm 4.5mm 1fr 33mm 4.5mm 1fr;
+      align-items: start;
+      column-gap: 4px;
+      font-size: 13.2px;
+      line-height: 1.5;
+      margin-bottom: 13.5px;
+    }
+
+    .bdris-grid-row-single {
+      display: grid;
+      grid-template-columns: 35mm 4.5mm 1fr;
+      align-items: start;
+      column-gap: 4px;
+      font-size: 13.2px;
+      line-height: 1.5;
+    }
+
+    .bdris-sheet * {
+      font-family: var(--doc-font), 'Noto Sans Bengali', 'Hind Siliguri', sans-serif !important;
+      box-sizing: border-box;
+    }
+
+    .bdris-sheet .bdris-en {
+      font-family: 'Inter', Arial, Helvetica, sans-serif !important;
+    }
+
+    .bdris-sheet svg text,
+    .bdris-sheet svg textPath {
+      font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif !important;
+    }
+
+    .bdris-wm-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 1;
+      opacity: var(--bdris-wm-opacity);
+      padding-top: 15mm;
+    }
+
+    .bdris-wm-inner {
+      width: 126mm;
+      height: 126mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bdris-wm-inner img,
+    .bdris-wm-inner svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .bdris-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .bdris-barcode {
+      width: 44mm;
+      height: 7.5mm;
+      background: repeating-linear-gradient(
+        90deg,
+        #111111 0px, #111111 1.8px,
+        transparent 1.8px, transparent 3px,
+        #111111 3px, #111111 4px,
+        transparent 4px, transparent 6px,
+        #111111 6px, #111111 8.2px,
+        transparent 8.2px, transparent 9.5px,
+        #111111 9.5px, #111111 10.5px,
+        transparent 10.5px, transparent 13px
+      );
+    }
+
+    .bdris-grid-row {
+      display: grid;
+      grid-template-columns: 33mm 4mm 1fr 33mm 4mm 1fr;
+      align-items: start;
+      column-gap: 2px;
+      font-size: 12.2px;
+      line-height: 1.4;
+      margin-bottom: 6.5px;
+    }
+
+    .bdris-grid-row-single {
+      display: grid;
+      grid-template-columns: 33mm 4mm 1fr;
+      align-items: start;
+      column-gap: 2px;
+      font-size: 12.2px;
+      line-height: 1.4;
+    }
+
+    /* Exact Print / PDF Styles */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html,
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-container {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+      }
+
+      .preview-scroll {
+        overflow: visible !important;
+        padding: 0 !important;
+      }
+
+      .a4-paper {
+        box-shadow: none !important;
+        margin: 0 auto !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        padding: 0 !important;
+        page-break-after: avoid;
+        break-inside: avoid;
+      }
+
+      .epi-sheet {
+        box-shadow: none !important;
+        margin: 0 auto !important;
+        width: 280mm !important;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .epi-sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .primary-cert-sheet,
+      .ssc-cert-sheet {
+        box-shadow: none !important;
+        margin: 0 auto !important;
+        width: 297mm !important;
+        height: 210mm !important;
+        page-break-after: avoid;
+        break-inside: avoid;
+      }
+
+      .bdris-sheet {
+        width: 210mm !important;
+        height: 297mm !important;
+        max-height: 297mm !important;
+        padding: 10.5mm 12mm 10mm 12mm !important;
+        overflow: hidden !important;
+        page-break-after: avoid !important;
+        break-inside: avoid !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Warning Banner (Hidden in Print) -->
+  <div class="no-print bg-amber-100 border-b border-amber-300 text-amber-900 text-xs sm:text-sm py-2 px-4 text-center font-medium">
+    নোট: এই টুলটি শুধুমাত্র ডকুমেন্ট লেআউট, ডিজাইন ও ফরম্যাট অনুশীলনের জন্য তৈরি। সরকারি বা অফিসিয়াল কাজে এডিট করা কপি ব্যবহার করবেন না।
+  </div>
+
+  <!-- Top Header Bar (Hidden in Print) -->
+  <header class="no-print bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-[1600px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-xl shadow">
+          ব
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">বাংলা ডকুমেন্ট অটো-ফিল স্টুডিও</h1>
+          <p class="text-xs text-slate-500">লিখুন, লাইভ প্রিভিউ দেখুন, PDF প্রিন্ট বা Word (.doc) সেভ করুন</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 bg-slate-100 border border-slate-200 rounded-xl px-3 py-1.5">
+          <label for="fontSelect" class="text-xs font-semibold text-slate-600 whitespace-nowrap">ফন্ট:</label>
+          <select id="fontSelect" class="bg-transparent text-sm font-semibold text-slate-800 focus:outline-none cursor-pointer">
+            <option value="'Noto Sans Bengali', 'Hind Siliguri', sans-serif">Noto Sans Bengali (স্ট্যান্ডার্ড)</option>
+            <option value="'Hind Siliguri', sans-serif">Hind Siliguri (আধুনিক ও স্পষ্ট)</option>
+            <option value="'Tiro Bangla', serif">Tiro Bangla (কালপুরুষ-সদৃশ)</option>
+            <option value="'Anek Bangla', sans-serif">Anek Bangla (মার্জিত)</option>
+            <option value="'Baloo Da 2', sans-serif">Baloo Da 2 (গোলাকার)</option>
+            <option value="'Galada', cursive">Galada (ক্যালিগ্রাফি)</option>
+          </select>
+        </div>
+
+        <button id="btnPrint" type="button" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow transition cursor-pointer">
+          PDF / প্রিন্ট করুন
+        </button>
+
+        <button id="btnDoc" type="button" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow transition cursor-pointer">
+          Word (.doc) সেভ করুন
+        </button>
+      </div>
+    </div>
+
+    <!-- Template Tabs -->
+    <div class="max-w-[1600px] mx-auto px-4 pb-2 flex flex-wrap gap-2">
+      <button type="button" data-tab="birth" class="tab-btn active bg-blue-600 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl shadow-sm transition cursor-pointer">১. জন্ম সনদ লেআউট (ফরম-৩)</button>
+      <button type="button" data-tab="application" class="tab-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition cursor-pointer">২. সাধারণ আবেদনপত্র (Application)</button>
+      <button type="button" data-tab="custom" class="tab-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition cursor-pointer">৩. কাস্টম ফরম্যাট (নিজের মতো)</button>
+      <button type="button" data-tab="epi" class="tab-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition cursor-pointer">৪. ইপিআই টিকাদান কার্ড (শিশু)</button>
+      <button type="button" data-tab="primary" class="tab-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition cursor-pointer">৫. প্রাথমিক বিদ্যালয় প্রত্যয়নপত্র</button>
+      <button type="button" data-tab="ssc" class="tab-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition cursor-pointer">৬. এসএসসি সনদপত্র (SSC Certificate)</button>
+      <button type="button" data-tab="bdris" class="tab-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition cursor-pointer">৭. দ্বিভাষিক জন্ম নিবন্ধন (BDRIS)</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="print-container flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+    <!-- Left Sidebar -->
+    <section class="no-print lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 h-fit max-h-[82vh] overflow-y-auto">
+
+      <!-- Tab 1 Controls -->
+      <div id="panel-birth" class="tab-panel space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">জন্ম সনদ লেআউট (ফরম-৩)</h2>
+            <p class="text-xs text-slate-500">সাদা ফরম-৩ লেআউটে সরাসরি তথ্য বসিয়ে প্রিন্ট করুন</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button id="btnSample" type="button" class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg cursor-pointer">স্যাম্পল ডাটা</button>
+            <button id="btnReset" type="button" class="text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 px-3 py-1.5 rounded-lg cursor-pointer">রিসেট</button>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input id="wmToggle" type="checkbox" checked class="w-4 h-4 accent-blue-600 rounded" />
+              ওয়াটারমার্ক দেখান
+            </label>
+            <span id="wmValueLabel" class="text-xs font-bold text-blue-600">28%</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] text-slate-500">হালকা</span>
+            <input id="wmOpacity" type="range" min="0" max="80" value="28" class="w-full accent-blue-600 cursor-pointer" />
+            <span class="text-[11px] text-slate-500">গাঢ়</span>
+          </div>
+        </div>
+
+        <div class="space-y-3" id="birthFormFields">
+          <div><label class="block text-xs font-semibold text-slate-700 mb-1">ফরম কোড</label><input data-bind="formCode" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          <div><label class="block text-xs font-semibold text-slate-700 mb-1">শীর্ষ শিরোনাম</label><input data-bind="topTitle" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          <div><label class="block text-xs font-semibold text-slate-700 mb-1">কার্যালয়ের নাম</label><input data-bind="officeName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          <div><label class="block text-xs font-semibold text-slate-700 mb-1">ইউনিয়ন / পৌরসভা</label><input data-bind="unionName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          <div><label class="block text-xs font-semibold text-slate-700 mb-1">উপজেলা ও জেলা</label><input data-bind="upazilaDistrict" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          <div><label class="block text-xs font-semibold text-slate-700 mb-1">সনদের শিরোনাম</label><input data-bind="certTitle" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          <div><label class="block text-xs font-semibold text-slate-700 mb-1">বিধিমালা লাইন</label><input data-bind="ruleLine" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          <div><label class="block text-xs font-semibold text-slate-700 mb-1">উপ-লাইন</label><input data-bind="subLine" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold text-slate-700 mb-1">নিবন্ধন বহি নং</label><input data-bind="bookNo" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-semibold text-slate-700 mb-1">লিঙ্গ</label><input data-bind="gender" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold text-slate-700 mb-1">নিবন্ধনের তারিখ</label><input data-bind="regDate" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-semibold text-slate-700 mb-1">সনদ ইস্যুর তারিখ</label><input data-bind="issueDate" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          </div>
+          <div><label class="block text-xs font-semibold text-slate-700 mb-1">জন্ম নিবন্ধন নম্বর (১৭ অঙ্ক)</label><input data-bind="brn" type="text" maxlength="17" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold" /></div>
+          <div><label class="block text-xs font-semibold text-slate-700 mb-1">নাম</label><input data-bind="personName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          <div><label class="block text-xs font-semibold text-slate-700 mb-1">জন্ম তারিখ (অঙ্কে)</label><input data-bind="dob" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          <div><label class="block text-xs font-semibold text-slate-700 mb-1">জন্ম তারিখ (কথায়)</label><input data-bind="dobWords" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          <div><label class="block text-xs font-semibold text-slate-700 mb-1">জন্ম স্থান</label><textarea data-bind="birthPlace" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold text-slate-700 mb-1">পিতার নাম</label><input data-bind="fatherName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-semibold text-slate-700 mb-1">পিতার জাতীয়তা</label><input data-bind="fatherNationality" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold text-slate-700 mb-1">মাতার নাম</label><input data-bind="motherName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-semibold text-slate-700 mb-1">মাতার জাতীয়তা</label><input data-bind="motherNationality" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          </div>
+          <div><label class="block text-xs font-semibold text-slate-700 mb-1">স্থায়ী ঠিকানা</label><textarea data-bind="permanentAddress" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold text-slate-700 mb-1">বাম স্বাক্ষর</label><input data-bind="leftSig" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-semibold text-slate-700 mb-1">ডান স্বাক্ষর</label><input data-bind="rightSig" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          </div>
+          <div><label class="block text-xs font-semibold text-slate-700 mb-1">সীলমোহর</label><input data-bind="sealLabel" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+          <div><label class="block text-xs font-semibold text-slate-700 mb-1">ফুটনোট</label><input data-bind="footnote" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+        </div>
+      </div>
+
+      <!-- Tab 2 Controls -->
+      <div id="panel-application" class="tab-panel hidden space-y-3">
+        <h2 class="text-base font-bold text-slate-900">সাধারণ আবেদনপত্র (Application)</h2>
+        <div><label class="block text-xs font-semibold text-slate-700 mb-1">তারিখ</label><input id="appDate" type="text" value="২০ ডিসেম্বর ২০২৬" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+        <div><label class="block text-xs font-semibold text-slate-700 mb-1">প্রাপক</label><textarea id="appTo" rows="3" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">চেয়ারম্যান,
+পূর্ব চিতোষী ইউনিয়ন পরিষদ,
+শাহরাস্তি, চাঁদপুর।</textarea></div>
+        <div><label class="block text-xs font-semibold text-slate-700 mb-1">বিষয়</label><input id="appSubject" type="text" value="প্রয়োজনীয় সনদপত্র প্রদানের জন্য আবেদন।" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+        <div><label class="block text-xs font-semibold text-slate-700 mb-1">মূল অংশ</label><textarea id="appBody" rows="7" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">মহোদয়,
+বিনীত নিবেদন এই যে, আমি আপনার ইউনিয়নের একজন স্থায়ী বাসিন্দা। আমার জরুরি প্রয়োজনে একটি প্রত্যয়নপত্র/সনদপত্র আবশ্যক।
+
+অতএব, মহোদয়ের নিকট আকুল আবেদন এই যে, আমাকে উক্ত সনদপত্র প্রদান করে বাধিত করবেন।</textarea></div>
+        <div><label class="block text-xs font-semibold text-slate-700 mb-1">নিবেদক</label><textarea id="appFrom" rows="3" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">মামুন মিয়া
+গ্রাম: তেতৈশ্বর, পোঃ কাদরা
+শাহরাস্তি, চাঁদপুর।</textarea></div>
+      </div>
+
+      <!-- Tab 3 Controls -->
+      <div id="panel-custom" class="tab-panel hidden space-y-3">
+        <h2 class="text-base font-bold text-slate-900">কাস্টম ফরম্যাট (নিজের মতো)</h2>
+        <div><label class="block text-xs font-semibold text-slate-700 mb-1">শিরোনাম</label><input id="customTitle" type="text" value="কাস্টম বাংলা ডকুমেন্ট" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+        <div><label class="block text-xs font-semibold text-slate-700 mb-1">মূল লেখা</label><textarea id="customBody" rows="12" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">এখানে আপনার যেকোনো বাংলা বা ইংরেজি লেখা টাইপ করুন অথবা পেস্ট করুন।</textarea></div>
+      </div>
+
+      <!-- Tab 4 Controls -->
+      <div id="panel-epi" class="tab-panel hidden space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">ইপিআই টিকাদান কার্ড (শিশু)</h2>
+            <p class="text-xs text-slate-500">সামনের ও পেছনের দিক — ২ প্যানেল ফোল্ডেবল কার্ড</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button id="btnEpiSample" type="button" class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg cursor-pointer">স্যাম্পল</button>
+            <button id="btnEpiReset" type="button" class="text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 px-3 py-1.5 rounded-lg cursor-pointer">রিসেট</button>
+          </div>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5">
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-epi-view="both" class="epi-view-btn bg-blue-600 text-white text-xs font-semibold py-1.5 rounded-lg cursor-pointer">উভয় দিক</button>
+            <button type="button" data-epi-view="front" class="epi-view-btn bg-white text-slate-700 border border-slate-300 text-xs font-semibold py-1.5 rounded-lg cursor-pointer">সামনের দিক</button>
+            <button type="button" data-epi-view="back" class="epi-view-btn bg-white text-slate-700 border border-slate-300 text-xs font-semibold py-1.5 rounded-lg cursor-pointer">পেছনের দিক</button>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-700">লোগো আপলোড</span>
+            <button id="btnEpiLogoReset" type="button" class="text-[10.5px] font-semibold text-rose-600 hover:underline cursor-pointer">ডিফল্ট</button>
+          </div>
+          <input id="epiLogoUpload" type="file" accept="image/*" class="block w-full text-[11px]" />
+          <input id="dghsLogoUpload" type="file" accept="image/*" class="block w-full text-[11px]" />
+          <input id="epiFooterLogoUpload" type="file" accept="image/*" class="block w-full text-[11px]" />
+        </div>
+
+        <div class="space-y-2.5" id="epiFormFields">
+          <div class="grid grid-cols-2 gap-2">
+            <input data-epi-bind="regNo" placeholder="রেজিস্ট্রেশন নম্বর" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="regDate" placeholder="তারিখ" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="childName" placeholder="শিশুর নাম" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="childGender" placeholder="ছেলে/মেয়ে" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="dobDay" placeholder="দিন" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="dobMonth" placeholder="মাস" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="dobYear" placeholder="বছর" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="brn" placeholder="BRN" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="motherName" placeholder="মাতার নাম" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="fatherName" placeholder="পিতার নাম" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="houseNo" placeholder="বাড়ি নং" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="village" placeholder="গ্রাম" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="upazila" placeholder="উপজেলা" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="district" placeholder="জেলা" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="unionZone" placeholder="ইউনিয়ন" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="wardNo" placeholder="ওয়ার্ড" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="centerName" placeholder="কেন্দ্র" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="subBlock" placeholder="সাব-ব্লক" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="workerName" placeholder="কর্মীর নাম" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="workerMobile" placeholder="মোবাইল" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200">
+            <input data-epi-bind="due1" placeholder="১ম বার তারিখ" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="due2" placeholder="২য় বার তারিখ" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="due3" placeholder="৩য় বার তারিখ" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="due4" placeholder="৪র্থ বার তারিখ" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="due5" placeholder="৫ম বার তারিখ" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs col-span-2" />
+            <input data-epi-bind="given1" placeholder="প্রদান ১ম" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="given2" placeholder="প্রদান ২য়" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="given3" placeholder="প্রদান ৩য়" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="given4" placeholder="প্রদান ৪র্থ" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input data-epi-bind="given5" placeholder="প্রদান ৫ম" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs col-span-2" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 5 Controls -->
+      <div id="panel-primary" class="tab-panel hidden space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">প্রাথমিক বিদ্যালয় প্রত্যয়নপত্র</h2>
+            <p class="text-xs text-slate-500">ল্যান্ডস্কেপ সার্টিফিকেট ফরম্যাট</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button id="btnPrimarySample" type="button" class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg cursor-pointer">স্যাম্পল</button>
+            <button id="btnPrimaryReset" type="button" class="text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 px-3 py-1.5 rounded-lg cursor-pointer">রিসেট</button>
+          </div>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="flex items-center gap-2 text-xs font-semibold text-amber-900 cursor-pointer">
+              <input id="primaryWmToggle" type="checkbox" checked class="w-4 h-4 accent-amber-700 rounded" />
+              ওয়াটারমার্ক দেখান
+            </label>
+            <span id="primaryWmValueLabel" class="text-xs font-bold text-amber-800">24%</span>
+          </div>
+          <input id="primaryWmOpacity" type="range" min="0" max="60" value="24" class="w-full accent-amber-700 cursor-pointer" />
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-amber-900">আকার</span>
+            <span id="primaryWmSizeLabel" class="text-[11px] font-bold text-amber-800">85% (89mm)</span>
+          </div>
+          <input id="primaryWmSize" type="range" min="40" max="130" value="85" class="w-full accent-amber-700 cursor-pointer" />
+          <input id="primaryWmUpload" type="file" accept="image/*" class="block w-full text-[11px]" />
+          <input id="primaryLogoUpload" type="file" accept="image/*" class="block w-full text-[11px]" />
+        </div>
+
+        <div class="space-y-2.5" id="primaryFormFields">
+          <input data-primary-bind="govLine" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          <input data-primary-bind="ministryLine" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          <input data-primary-bind="directorateLine" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          <input data-primary-bind="schoolName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          <div class="grid grid-cols-3 gap-2">
+            <input data-primary-bind="estYear" type="text" class="rounded-xl border border-slate-300 px-2.5 py-1.5 text-sm" />
+            <input data-primary-bind="certDate" type="text" class="rounded-xl border border-slate-300 px-2.5 py-1.5 text-sm" />
+            <input data-primary-bind="serialNo" type="text" class="rounded-xl border border-slate-300 px-2.5 py-1.5 text-sm" />
+          </div>
+          <input data-primary-bind="certTitle" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          <input data-primary-bind="studentName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          <div class="grid grid-cols-2 gap-2">
+            <input data-primary-bind="fatherName" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-primary-bind="motherName" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-primary-bind="dob" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-primary-bind="rollNo" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-primary-bind="academicYear" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-primary-bind="className" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          </div>
+          <input data-primary-bind="evalLine" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          <input data-primary-bind="wishLine" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          <input data-primary-bind="promoLine" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          <div class="grid grid-cols-2 gap-2">
+            <input data-primary-bind="leftSigTitle" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-primary-bind="leftSigRole" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-primary-bind="rightSigTitle" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-primary-bind="rightSigRole" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          </div>
+          <input data-primary-bind="sealLabel" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+        </div>
+      </div>
+
+      <!-- Tab 6 Controls -->
+      <div id="panel-ssc" class="tab-panel hidden space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">এসএসসি সনদপত্র (SSC Certificate)</h2>
+            <p class="text-xs text-slate-500">ল্যান্ডস্কেপ A4 বোর্ড সার্টিফিকেট</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button id="btnSscSample" type="button" class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg cursor-pointer">স্যাম্পল</button>
+            <button id="btnSscReset" type="button" class="text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 px-3 py-1.5 rounded-lg cursor-pointer">রিসেট</button>
+          </div>
+        </div>
+
+        <div class="bg-stone-50 border border-stone-200 rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="flex items-center gap-2 text-xs font-semibold text-stone-800 cursor-pointer">
+              <input id="sscWmToggle" type="checkbox" checked class="w-4 h-4 accent-stone-700 rounded" />
+              ওয়াটারমার্ক দেখান
+            </label>
+            <span id="sscWmValueLabel" class="text-xs font-bold text-stone-700">14%</span>
+          </div>
+          <input id="sscWmOpacity" type="range" min="0" max="50" value="14" class="w-full accent-stone-700 cursor-pointer" />
+          <input id="sscLogoUpload" type="file" accept="image/*" class="block w-full text-[11px]" />
+        </div>
+
+        <div class="space-y-2.5" id="sscFormFields">
+          <input data-ssc-bind="boardName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          <input data-ssc-bind="countryName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          <div class="grid grid-cols-2 gap-2">
+            <input data-ssc-bind="serialPrefix" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-ssc-bind="serialNo" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-ssc-bind="codePrefix" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-ssc-bind="codeNo" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          </div>
+          <input data-ssc-bind="regNo" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          <div class="grid grid-cols-3 gap-2">
+            <input data-ssc-bind="examTitle" type="text" class="col-span-2 rounded-xl border border-slate-300 px-2.5 py-1.5 text-sm" />
+            <input data-ssc-bind="examYear" type="text" class="rounded-xl border border-slate-300 px-2.5 py-1.5 text-sm" />
+          </div>
+          <input data-ssc-bind="studentName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          <div class="grid grid-cols-2 gap-2">
+            <input data-ssc-bind="fatherName" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-ssc-bind="motherName" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          </div>
+          <input data-ssc-bind="schoolName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          <div class="grid grid-cols-2 gap-2">
+            <input data-ssc-bind="rollCenter" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-ssc-bind="rollNo" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-ssc-bind="groupName" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-ssc-bind="gpa" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          </div>
+          <input data-ssc-bind="dobLine1" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          <input data-ssc-bind="dobLine2" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          <div class="grid grid-cols-2 gap-2">
+            <input data-ssc-bind="placeName" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-ssc-bind="resultDate" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          </div>
+          <input data-ssc-bind="controllerLabel" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          <input data-ssc-bind="noteText" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+        </div>
+      </div>
+
+      <!-- Tab 7 Controls: BDRIS -->
+      <div id="panel-bdris" class="tab-panel hidden space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">দ্বিভাষিক জন্ম নিবন্ধন (BDRIS)</h2>
+            <p class="text-xs text-slate-500">১টি A4 পোর্ট্রেট পেজ, QR কোড, বারকোড ও কালার ওয়াটারমার্ক</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button id="btnBdrisSample" type="button" class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg cursor-pointer">স্যাম্পল</button>
+            <button id="btnBdrisReset" type="button" class="text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 px-3 py-1.5 rounded-lg cursor-pointer">রিসেট</button>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-700">উপরের সরকারি লোগো (বিকল্প)</span>
+            <button id="btnBdrisLogoReset" type="button" class="text-[10.5px] font-semibold text-rose-600 hover:underline cursor-pointer">ডিফল্ট লোগো</button>
+          </div>
+          <input id="bdrisLogoUpload" type="file" accept="image/*" class="block w-full text-[11px]" />
+        </div>
+
+        <div class="bg-teal-50 border border-teal-200 rounded-xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="flex items-center gap-2 text-xs font-semibold text-teal-900 cursor-pointer">
+              <input id="bdrisWmToggle" type="checkbox" checked class="w-4 h-4 accent-teal-600 rounded" />
+              কালার ওয়াটারমার্ক দেখান
+            </label>
+            <span id="bdrisWmValueLabel" class="text-xs font-bold text-teal-700">24%</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] text-teal-800">হালকা</span>
+            <input id="bdrisWmOpacity" type="range" min="0" max="70" value="24" class="w-full accent-teal-600 cursor-pointer" />
+            <span class="text-[11px] text-teal-800">গাঢ়</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-teal-200/80">
+            <label for="bdrisWmColor" class="text-[11px] font-semibold text-teal-900">ওয়াটারমার্ক রঙ:</label>
+            <input id="bdrisWmColor" type="color" value="#0F7347" class="w-9 h-7 rounded border border-teal-300 cursor-pointer bg-white" />
+          </div>
+          <div class="pt-1.5 border-t border-teal-200/80 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="bdrisWmUpload" class="text-[11px] font-semibold text-teal-900">ওয়াটারমার্ক ছবি আপলোড</label>
+              <button id="btnBdrisWmReset" type="button" class="text-[10.5px] font-semibold text-rose-600 hover:underline cursor-pointer">ডিফল্ট SVG</button>
+            </div>
+            <input id="bdrisWmUpload" type="file" accept="image/*" class="block w-full text-[11px]" />
+          </div>
+        </div>
+
+        <div class="space-y-2.5" id="bdrisFormFields">
+          <div class="grid grid-cols-2 gap-2">
+            <input data-bdris-bind="qrCodeLabel" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-bdris-bind="ruleLine" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          </div>
+          <input data-bdris-bind="officeLine" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          <input data-bdris-bind="consulateLine" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          <input data-bdris-bind="cityCountryLine" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          <div class="grid grid-cols-2 gap-2">
+            <input data-bdris-bind="regDate" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-bdris-bind="issueDate" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          </div>
+          <input data-bdris-bind="brn" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-semibold" />
+          <div class="grid grid-cols-2 gap-2">
+            <input data-bdris-bind="dob" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-bdris-bind="sex" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          </div>
+          <input data-bdris-bind="dobWords" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          <div class="grid grid-cols-2 gap-2">
+            <input data-bdris-bind="nameBn" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-bdris-bind="nameEn" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-bdris-bind="motherBn" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-bdris-bind="motherEn" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-bdris-bind="motherNatBn" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-bdris-bind="motherNatEn" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-bdris-bind="fatherBn" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-bdris-bind="fatherEn" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-bdris-bind="fatherNatBn" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-bdris-bind="fatherNatEn" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-bdris-bind="birthPlaceBn" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-bdris-bind="birthPlaceEn" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <textarea data-bdris-bind="addrBn" rows="2" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm"></textarea>
+            <textarea data-bdris-bind="addrEn" rows="2" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm"></textarea>
+            <input data-bdris-bind="leftSigTitle" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-bdris-bind="leftSigSub" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-bdris-bind="rightSigTitle" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            <input data-bdris-bind="rightSigSub" type="text" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          </div>
+          <input data-bdris-bind="footerNote" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Preview Area -->
+    <section class="lg:col-span-8 flex flex-col">
+      <div class="preview-scroll flex-1">
+        <div id="printableArea" class="a4-paper">
+
+          <!-- TAB 1: BIRTH CERTIFICATE -->
+          <div id="doc-birth" class="doc-view h-full relative">
+            <div id="watermarkLayer" class="watermark-layer">
+              <div class="watermark-inner">
+                <img id="watermarkImg" src="watermark.png" alt="Guilloche Watermark" onerror="this.style.display='none'; var fb=document.getElementById('watermarkSvgFallback'); if(fb) fb.style.display='block';" />
+                <svg id="watermarkSvgFallback" style="display: none;" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+                  <g transform="translate(300,300)" fill="none" stroke="#666666" stroke-width="0.7" id="guillocheGroup"></g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="cert-outer-border">
+              <div>
+                <div class="text-right text-[13px] mb-1"><span data-out="formCode"></span></div>
+                <div class="text-center leading-snug mb-6">
+                  <div class="text-[28px] font-bold tracking-wide" data-out="topTitle"></div>
+                  <div class="text-[19px] font-semibold mt-0.5" data-out="officeName"></div>
+                  <div class="text-[17px] font-semibold" data-out="unionName"></div>
+                  <div class="text-[15.5px]" data-out="upazilaDistrict"></div>
+                  <div class="text-[23px] font-bold mt-3" data-out="certTitle"></div>
+                  <div class="text-[12.5px] mt-1" data-out="ruleLine"></div>
+                  <div class="text-[12.5px]" data-out="subLine"></div>
+                </div>
+                <div class="text-[15px] mb-4 flex items-center"><span>নিবন্ধন বহি নং</span><span class="reg-book-box" data-out="bookNo"></span></div>
+                <div class="flex justify-between items-center text-[15px] mb-5">
+                  <div>নিবন্ধনের তারিখ: <span data-out="regDate"></span></div>
+                  <div class="pr-8">সনদ ইস্যুর তারিখ: <span data-out="issueDate"></span></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-[15px] mb-6"><span>জন্ম নিবন্ধন নম্বর:*</span><div id="brnBoxes" class="digit-boxes"></div></div>
+                <div class="text-[15.5px] mb-5"><span>নাম: </span><span class="font-semibold" data-out="personName"></span></div>
+                <div class="flex justify-between items-start text-[15.5px] mb-5">
+                  <div><div>জন্ম তারিখ: <span data-out="dob"></span></div><div class="pl-16 mt-1.5" data-out="dobWords"></div></div>
+                  <div class="w-[38%]">লিঙ্গ: <span data-out="gender"></span></div>
+                </div>
+                <div class="flex text-[15.5px] mb-6"><div class="w-[21mm] shrink-0">জন্ম স্থান:</div><div class="whitespace-pre-line leading-relaxed" data-out="birthPlace"></div></div>
+                <div class="flex justify-between items-center text-[15.5px] mb-5"><div>পিতার নাম: <span data-out="fatherName"></span></div><div class="w-[38%]">জাতীয়তা: <span data-out="fatherNationality"></span></div></div>
+                <div class="flex justify-between items-center text-[15.5px] mb-6"><div>মাতার নাম: <span data-out="motherName"></span></div><div class="w-[38%]">জাতীয়তা: <span data-out="motherNationality"></span></div></div>
+                <div class="flex text-[15.5px] mb-10"><div class="w-[26mm] shrink-0">স্থায়ী ঠিকানা:</div><div class="whitespace-pre-line leading-relaxed" data-out="permanentAddress"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between items-center text-[14.5px] pt-16 pb-16 px-2"><div data-out="leftSig"></div><div data-out="rightSig"></div></div>
+                <div class="text-center text-[13.5px] pb-3" data-out="sealLabel"></div>
+                <div class="border-t border-dashed border-black pt-2 text-center text-[11.5px]" data-out="footnote"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: APPLICATION -->
+          <div id="doc-application" class="doc-view hidden min-h-[270mm] flex flex-col justify-between p-4">
+            <div class="text-[16px] leading-relaxed space-y-6">
+              <div>তারিখ: <span id="outAppDate"></span></div>
+              <div><div>বরাবর,</div><div id="outAppTo" class="whitespace-pre-line"></div></div>
+              <div class="font-bold">বিষয়: <span id="outAppSubject"></span></div>
+              <div id="outAppBody" class="whitespace-pre-line text-justify"></div>
+            </div>
+            <div class="pt-16 text-[16px]"><div class="font-semibold mb-1">বিনীত নিবেদক,</div><div id="outAppFrom" class="whitespace-pre-line"></div></div>
+          </div>
+
+          <!-- TAB 3: CUSTOM -->
+          <div id="doc-custom" class="doc-view hidden min-h-[270mm] p-4 space-y-6">
+            <h2 id="outCustomTitle" class="text-2xl font-bold text-center border-b border-slate-300 pb-3"></h2>
+            <div id="outCustomBody" class="text-[16px] leading-relaxed whitespace-pre-line text-justify"></div>
+          </div>
+
+          <!-- TAB 4: EPI -->
+          <div id="doc-epi" class="doc-view hidden">
+            <div id="epi-front-sheet" class="epi-sheet">
+              <div class="epi-panel">
+                <div>
+                  <div class="epi-banner">ইপিআই কর্মসূচিতে শিশুদের টিকা দ্বারা প্রতিরোধযোগ্য রোগসমূহ</div>
+                  <table class="epi-disease-table">
+                    <tbody>
+                      <tr>
+                        <td><div class="flex items-center"><span>১। যক্ষ্মা</span><span class="epi-chk"></span></div></td>
+                        <td><div class="flex items-center"><span>২। পোলিও</span><span class="epi-chk"></span></div></td>
+                        <td><div class="flex items-center"><span>৩। ডিপথেরিয়া</span><span class="epi-chk"></span></div></td>
+                      </tr>
+                      <tr>
+                        <td><div class="flex items-center"><span>৪। হুপিং কাশি</span><span class="epi-chk"></span></div></td>
+                        <td><div class="flex items-center"><span>৫। ধনুষ্টংকার</span><span class="epi-chk"></span></div></td>
+                        <td><div class="flex items-center"><span>৬। হেপাটাইটিস-বি</span><span class="epi-chk"></span></div></td>
+                      </tr>
+                      <tr>
+                        <td colspan="2"><div class="flex items-center"><span>৭। হিমোফাইলাস ইনফ্লুয়েঞ্জা-বি জনিত রোগ</span><span class="epi-chk"></span></div></td>
+                        <td><div class="flex items-center"><span>৮। হাম</span><span class="epi-chk"></span></div></td>
+                      </tr>
+                      <tr>
+                        <td colspan="2"><div class="flex items-center"><span>৯। নিউমোকক্কাল জনিত নিউমোনিয়া</span><span class="epi-chk"></span></div></td>
+                        <td><div class="flex items-center"><span>১০। রুবেলা</span><span class="epi-chk"></span></div></td>
+                      </tr>
+                      <tr><td colspan="3"><div class="flex items-center"><span>১১। টাইফয়েড জ্বর</span><span class="epi-chk"></span></div></td></tr>
+                    </tbody>
+                  </table>
+                  <ol class="list-decimal pl-4 mt-2.5 space-y-1 text-[10.5px] leading-snug text-slate-900 text-justify">
+                    <li>সময়সূচি অনুযায়ী সবগুলো টিকা নিলে আপনার শিশু উপরে বর্ণিত মারাত্মক সংক্রামক রোগসমূহ হতে রক্ষা পাবে।</li>
+                    <li>সময়সূচি অনুযায়ী টিকা না নিলে আপনার শিশুর মারাত্মক সংক্রামক রোগসমূহের বিরুদ্ধে রোগ প্রতিরোধ ক্ষমতা তৈরি হবে না।</li>
+                    <li>বিসিজি টিকার নির্দিষ্ট ডোজটি জন্মের পর পরই দেয়া যায়।</li>
+                    <li>শিশুকে আইপিভি টিকার দুই ডোজ টিকা দিতে হবে।</li>
+                    <li>শিশুর বয়স ৬ সপ্তাহ/৪২ দিন হলে পেন্টাভ্যালেন্ট, ওপিভি এবং পিসিভি টিকার ১ম ডোজ দিতে হবে।</li>
+                    <li>৯ মাস পূর্ণ হলে ১ ডোজ এমআর ও টাইফয়েড টিকা এবং ১৫ মাস পূর্ণ হলে ২য় ডোজ এমআর দিতে হবে।</li>
+                    <li>অসুস্থ শিশুকে সাময়িকভাবে টিকা দেয়া যাবে না।</li>
+                    <li>টিকা দিলে সামান্য জ্বর বা ব্যথা হতে পারে।</li>
+                  </ol>
+                </div>
+                <div class="mt-3 bg-[#FFF9C4] border border-[#D4BC22] rounded px-2.5 py-1.5 flex items-center justify-between gap-2">
+                  <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 overflow-hidden">
+                    <img id="dghsLogoImg" src="dghs_logo.png" alt="DGHS" class="w-full h-full object-contain" onerror="this.style.display='none'; document.getElementById('dghsLogoSvgFallback').style.display='block';" />
+                    <svg id="dghsLogoSvgFallback" style="display:none;" viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="57" fill="#006A4E"/><circle cx="60" cy="60" r="48" fill="#FFF"/><rect x="54" y="38" width="12" height="44" rx="2" fill="#006A4E"/><rect x="38" y="54" width="44" height="12" rx="2" fill="#006A4E"/></svg>
+                  </div>
+                  <div class="text-center text-[9.5px] leading-tight font-semibold text-slate-900">
+                    <div class="font-bold">সম্প্রসারিত টিকাদান কর্মসূচি (ইপিআই)</div>
+                    <div>স্বাস্থ্য অধিদপ্তর, স্বাস্থ্য সেবা বিভাগ</div>
+                  </div>
+                  <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 overflow-hidden">
+                    <img id="epiFooterLogoImg" src="epi_logo.png" alt="EPI" class="w-full h-full object-contain" onerror="this.style.display='none'; document.getElementById('epiFooterLogoSvgFallback').style.display='block';" />
+                    <svg id="epiFooterLogoSvgFallback" style="display:none;" viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="57" fill="#142F7A"/><circle cx="60" cy="60" r="48" fill="#FFEE58"/><text x="60" y="66" text-anchor="middle" fill="#142F7A" font-size="22" font-weight="700">EPI</text></svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="epi-panel">
+                <div>
+                  <div class="flex flex-col items-center mb-1.5">
+                    <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-sm overflow-hidden">
+                      <img id="epiLogoImg" src="bd_logo.png" alt="BD Logo" class="w-full h-full object-contain" onerror="this.style.display='none'; document.getElementById('epiLogoSvgFallback').style.display='block';" />
+                      <svg id="epiLogoSvgFallback" style="display:none;" viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="95" fill="#006A4E"/><circle cx="100" cy="100" r="60" fill="#D91E18"/></svg>
+                    </div>
+                    <h3 class="text-[19px] font-bold text-slate-900 mt-1">ইপিআই টিকাদান কার্ড (শিশু)</h3>
+                  </div>
+                  <div class="epi-banner mb-2.5">টিকাদান সময়সূচি অনুযায়ী সবগুলো টিকা দেয়া শেষ করুন</div>
+                  <div class="epi-field-line"><span>রেজিস্ট্রেশন নম্বর:</span><span class="epi-dotted" data-epi-out="regNo"></span><span>তারিখ:</span><span class="epi-dotted" data-epi-out="regDate"></span></div>
+                  <div class="epi-field-line"><span>নাম:</span><span class="epi-dotted" data-epi-out="childName"></span><span>ছেলে/মেয়ে:</span><span class="epi-dotted max-w-[26mm]" data-epi-out="childGender"></span></div>
+                  <div class="epi-field-line"><span>জন্ম তারিখ:</span><span class="epi-dotted max-w-[14mm] text-center" data-epi-out="dobDay"></span><span>/</span><span class="epi-dotted max-w-[14mm] text-center" data-epi-out="dobMonth"></span><span>/</span><span class="epi-dotted max-w-[18mm] text-center" data-epi-out="dobYear"></span></div>
+                  <div class="epi-field-line"><span>জন্ম নিবন্ধন নম্বর:</span><span class="epi-dotted" data-epi-out="brn"></span></div>
+                  <div class="epi-field-line"><span>মাতার নাম:</span><span class="epi-dotted" data-epi-out="motherName"></span></div>
+                  <div class="epi-field-line"><span>পিতার নাম:</span><span class="epi-dotted" data-epi-out="fatherName"></span></div>
+                  <div class="epi-field-line"><span>বাড়ি নং:</span><span class="epi-dotted" data-epi-out="houseNo"></span><span>গ্রাম:</span><span class="epi-dotted" data-epi-out="village"></span></div>
+                  <div class="epi-field-line"><span>উপজেলা:</span><span class="epi-dotted" data-epi-out="upazila"></span></div>
+                  <div class="epi-field-line"><span>জেলা:</span><span class="epi-dotted" data-epi-out="district"></span><span>ইউনিয়ন:</span><span class="epi-dotted" data-epi-out="unionZone"></span><span>ওয়ার্ড:</span><span class="epi-dotted max-w-[14mm]" data-epi-out="wardNo"></span></div>
+                  <div class="epi-field-line"><span>কেন্দ্র:</span><span class="epi-dotted" data-epi-out="centerName"></span><span>সাব-ব্লক:</span><span class="epi-dotted max-w-[20mm]" data-epi-out="subBlock"></span></div>
+                  <div class="epi-field-line"><span>কর্মীর নাম:</span><span class="epi-dotted" data-epi-out="workerName"></span><span>মোবাইল:</span><span class="epi-dotted" data-epi-out="workerMobile"></span></div>
+                </div>
+                <div class="mt-2 text-center">
+                  <div class="epi-alert-box">জরুরি প্রয়োজনে নিকটস্থ স্বাস্থ্য কেন্দ্রে নিয়ে যান।</div>
+                  <div class="epi-blue-pill">ইপিআই এর সকল টিকা এবং কার্ড বিনামূল্যে প্রদান করা হয়।</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="epi-back-sheet" class="epi-sheet">
+              <div class="epi-panel">
+                <div>
+                  <div class="epi-banner">প্রতিটি শিশুর রয়েছে সবগুলো টিকা পাওয়ার অধিকার</div>
+                  <table class="epi-due-table">
+                    <thead><tr><th style="width:72%;">ডোজ অনুযায়ী টিকা</th><th style="width:28%;">তারিখ</th></tr></thead>
+                    <tbody>
+                      <tr><td><b>১। ১ম বার :</b> বিসিজি, পেন্টা-১, ওপিভি-১, পিসিভি-১, আইপিভি-১</td><td class="text-center font-bold" data-epi-out="due1"></td></tr>
+                      <tr><td><b>২। ২য় বার :</b> পেন্টা-২, ওপিভি-২, পিসিভি-২</td><td class="text-center font-bold" data-epi-out="due2"></td></tr>
+                      <tr><td><b>৩। ৩য় বার :</b> পেন্টা-৩, ওপিভি-৩, পিসিভি-৩, আইপিভি-২</td><td class="text-center font-bold" data-epi-out="due3"></td></tr>
+                      <tr><td><b>৪। ৪র্থ বার :</b> এমআর-১ ও টিসিভি</td><td class="text-center font-bold" data-epi-out="due4"></td></tr>
+                      <tr><td><b>৫। ৫ম বার :</b> এমআর-২</td><td class="text-center font-bold" data-epi-out="due5"></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="epi-alert-box mt-3 text-center font-semibold">টিকার এই কার্ডটি যত্ন করে রাখুন।</div>
+              </div>
+              <div class="epi-panel">
+                <div>
+                  <div class="epi-banner">শিশুকে সবগুলো টিকা দেয়ার জন্য কমপক্ষে ৫ বার টিকা কেন্দ্রে নিয়ে আসতে হবে</div>
+                  <table class="epi-track-table">
+                    <thead>
+                      <tr><th rowspan="2">টিকার নাম</th><th colspan="5">টিকা প্রদানের তারিখ ও কর্মীর স্বাক্ষর</th></tr>
+                      <tr><th>১ম</th><th>২য়</th><th>৩য়</th><th>৪র্থ</th><th>৫ম</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class="font-bold">বিসিজি</td><td class="epi-cell-active" data-epi-out="given1"></td><td class="epi-cell-gray"></td><td class="epi-cell-gray"></td><td class="epi-cell-gray"></td><td class="epi-cell-gray"></td></tr>
+                      <tr><td class="font-bold">পেন্টা</td><td class="epi-cell-active" data-epi-out="given1"></td><td class="epi-cell-active" data-epi-out="given2"></td><td class="epi-cell-active" data-epi-out="given3"></td><td class="epi-cell-gray"></td><td class="epi-cell-gray"></td></tr>
+                      <tr><td class="font-bold">ওপিভি</td><td class="epi-cell-active" data-epi-out="given1"></td><td class="epi-cell-active" data-epi-out="given2"></td><td class="epi-cell-active" data-epi-out="given3"></td><td class="epi-cell-gray"></td><td class="epi-cell-gray"></td></tr>
+                      <tr><td class="font-bold">পিসিভি</td><td class="epi-cell-active" data-epi-out="given1"></td><td class="epi-cell-active" data-epi-out="given2"></td><td class="epi-cell-active" data-epi-out="given3"></td><td class="epi-cell-gray"></td><td class="epi-cell-gray"></td></tr>
+                      <tr><td class="font-bold">আইপিভি</td><td class="epi-cell-active" data-epi-out="given1"></td><td class="epi-cell-gray"></td><td class="epi-cell-active" data-epi-out="given3"></td><td class="epi-cell-gray"></td><td class="epi-cell-gray"></td></tr>
+                      <tr><td class="font-bold">এমআর</td><td class="epi-cell-gray"></td><td class="epi-cell-gray"></td><td class="epi-cell-gray"></td><td class="epi-cell-active" data-epi-out="given4"></td><td class="epi-cell-active" data-epi-out="given5"></td></tr>
+                      <tr><td class="font-bold">টিসিভি</td><td class="epi-cell-gray"></td><td class="epi-cell-gray"></td><td class="epi-cell-gray"></td><td class="epi-cell-active" data-epi-out="given4"></td><td class="epi-cell-gray"></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="epi-alert-box mt-3 text-center font-semibold">সমস্যা হলে স্বাস্থ্যকর্মীকে খবর দিন।</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 5: PRIMARY SCHOOL CERTIFICATE -->
+          <div id="doc-primary" class="doc-view hidden">
+            <div class="primary-cert-sheet">
+              <div class="primary-cert-inner">
+                <div id="primaryWmLayer" class="primary-wm-layer">
+                  <img id="primaryWmImg" src="images (2).jpg" alt="DPE Watermark" onerror="this.style.display='none'; document.getElementById('primaryWmSvg').style.display='block';" />
+                  <svg id="primaryWmSvg" style="display:none;" viewBox="0 0 360 396" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 16,380 L 16,184 A 164,168 0 0,1 344,184 L 344,380 Z" fill="#ffffff" stroke="#B01C6B" stroke-width="6" />
+                    <text x="180" y="366" text-anchor="middle" fill="#008C45" font-size="25" font-weight="700">প্রাথমিক শিক্ষা অধিদপ্তর</text>
+                  </svg>
+                </div>
+                <div class="primary-content">
+                  <div>
+                    <div class="flex justify-center mb-2">
+                      <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-sm overflow-hidden">
+                        <img id="primaryLogoImg" src="bd_logo.png" alt="BD Logo" class="w-full h-full object-contain" onerror="this.style.display='none'; document.getElementById('primaryLogoSvgFallback').style.display='block';" />
+                        <svg id="primaryLogoSvgFallback" style="display:none;" viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="95" fill="#006A4E"/><circle cx="100" cy="100" r="60" fill="#D91E18"/></svg>
+                      </div>
+                    </div>
+                    <div class="text-center leading-snug">
+                      <div class="text-[14.5px] font-medium" data-primary-out="govLine"></div>
+                      <div class="text-[14.5px] font-medium" data-primary-out="ministryLine"></div>
+                      <div class="text-[22px] font-bold mt-0.5" data-primary-out="directorateLine"></div>
+                      <div class="text-[17px] font-semibold mt-0.5" data-primary-out="schoolName"></div>
+                    </div>
+                    <div class="grid grid-cols-3 items-center text-[13.5px] mt-1">
+                      <div></div>
+                      <div class="text-center">প্রতিষ্ঠার সন : <span data-primary-out="estYear"></span></div>
+                      <div class="text-right pr-4">তারিখঃ <span class="font-semibold" data-primary-out="certDate"></span></div>
+                    </div>
+                    <div class="text-left text-[13.5px] mt-1">সিরিয়াল নং: <span class="font-semibold" data-primary-out="serialNo"></span></div>
+                    <div class="text-center mt-4 mb-5"><span class="text-[22px] font-bold border-b-2 border-[#9e6b43] pb-0.5 px-6 inline-block" data-primary-out="certTitle"></span></div>
+                    <div class="text-[15.5px] leading-[2.1] space-y-1">
+                      <div class="flex items-baseline gap-1.5"><span class="shrink-0">এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, নাম :</span><span class="primary-dotted flex-1" data-primary-out="studentName"></span></div>
+                      <div class="flex items-baseline gap-1.5"><span class="shrink-0">পিতা :</span><span class="primary-dotted flex-1" data-primary-out="fatherName"></span><span class="shrink-0 ml-2">মাতা :</span><span class="primary-dotted flex-1" data-primary-out="motherName"></span></div>
+                      <div class="flex flex-wrap items-baseline gap-1.5"><span class="shrink-0">জন্ম তারিখ :</span><span class="primary-dotted min-w-[44mm]" data-primary-out="dob"></span><span class="shrink-0 ml-2">রোল নং :</span><span class="primary-dotted min-w-[20mm]" data-primary-out="rollNo"></span><span>এই বিদ্যালয়ে <span class="font-semibold" data-primary-out="academicYear"></span> শিক্ষাবর্ষে <span class="font-semibold" data-primary-out="className"></span> শ্রেণিতে অধ্যয়ন করেছে।</span></div>
+                      <div data-primary-out="evalLine"></div>
+                      <div data-primary-out="wishLine"></div>
+                      <div data-primary-out="promoLine"></div>
+                    </div>
+                  </div>
+                  <div class="flex justify-between items-end pt-10 px-6 text-[14.5px]">
+                    <div class="text-center min-w-[35mm]"><div class="font-semibold" data-primary-out="leftSigTitle"></div><div class="font-semibold" data-primary-out="leftSigRole"></div></div>
+                    <div class="text-center translate-y-4"><div class="font-semibold" data-primary-out="sealLabel"></div></div>
+                    <div class="text-center min-w-[35mm]"><div class="font-semibold" data-primary-out="rightSigTitle"></div><div class="font-semibold" data-primary-out="rightSigRole"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 6: SSC CERTIFICATE -->
+          <div id="doc-ssc" class="doc-view hidden">
+            <div class="ssc-cert-sheet">
+              <div class="ssc-ornate-border">
+                <div class="ssc-inner-frame">
+                  <div id="sscWmLayer" class="ssc-wm-layer">
+                    <svg viewBox="0 0 1000 700" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <pattern id="sscGeoPattern" width="44" height="44" patternUnits="userSpaceOnUse">
+                          <path d="M22 0 L44 22 L22 44 L0 22 Z" fill="none" stroke="#8b7d6b" stroke-width="0.65" />
+                        </pattern>
+                      </defs>
+                      <rect width="1000" height="700" fill="url(#sscGeoPattern)" />
+                    </svg>
+                  </div>
+                  <div class="ssc-content">
+                    <div>
+                      <div class="text-center pt-1">
+                        <div class="text-[21px] font-bold uppercase text-[#2e2925]" data-ssc-out="boardName"></div>
+                        <div class="text-[16px] font-bold uppercase text-[#2e2925]" data-ssc-out="countryName"></div>
+                      </div>
+                      <div class="grid grid-cols-3 items-center mt-2.5 mb-2">
+                        <div class="text-[12.5px] leading-snug text-[#222]">
+                          <div>Serial No. <span class="font-semibold" data-ssc-out="serialPrefix"></span> <span class="font-bold" data-ssc-out="serialNo"></span></div>
+                          <div><span class="font-bold" data-ssc-out="codePrefix"></span> <span class="font-bold" data-ssc-out="codeNo"></span></div>
+                        </div>
+                        <div class="flex justify-center">
+                          <div class="w-[74px] h-[74px] rounded-full flex items-center justify-center overflow-hidden">
+                            <img id="sscLogoImg" src="dhaka_board_logo.png" alt="Board Emblem" class="w-full h-full object-contain" onerror="this.style.display='none'; document.getElementById('sscLogoSvgFallback').style.display='block';" />
+                            <svg id="sscLogoSvgFallback" style="display:none;" viewBox="0 0 140 140" class="w-full h-full"><circle cx="70" cy="70" r="66" fill="#f9f6ee" stroke="#2c3e50" stroke-width="3"/><circle cx="70" cy="70" r="44" fill="#8c1d18"/></svg>
+                          </div>
+                        </div>
+                        <div class="text-right text-[15px] italic text-[#1f1c19]">
+                          <span>Registration No. </span><span class="ssc-baseline min-w-[44mm] text-center" data-ssc-out="regNo"></span>
+                        </div>
+                      </div>
+                      <div class="text-center mt-2 mb-5">
+                        <span class="text-[16.5px] font-bold uppercase text-[#456173]" data-ssc-out="examTitle"></span>
+                        <span class="text-[18.5px] font-bold text-[#1f1c19] ml-2" data-ssc-out="examYear"></span>
+                      </div>
+                      <div class="text-[18px] italic leading-[2.05] text-[#1f1c19] space-y-1 px-2">
+                        <div class="flex items-baseline gap-2"><span class="shrink-0">This is to Certify that</span><span class="ssc-baseline flex-1" data-ssc-out="studentName"></span></div>
+                        <div class="flex items-baseline gap-2"><span class="shrink-0">Son / Daughter of</span><span class="ssc-baseline flex-1" data-ssc-out="fatherName"></span></div>
+                        <div class="flex items-baseline gap-2"><span class="shrink-0">and</span><span class="ssc-baseline flex-1" data-ssc-out="motherName"></span></div>
+                        <div class="flex items-baseline gap-2"><span class="shrink-0">of</span><span class="ssc-baseline flex-1" data-ssc-out="schoolName"></span></div>
+                        <div class="flex items-baseline gap-2"><span class="shrink-0">bearing Roll</span><span class="ssc-baseline flex-1" data-ssc-out="rollCenter"></span><span class="shrink-0">No.</span><span class="ssc-baseline min-w-[38mm] text-center" data-ssc-out="rollNo"></span><span class="shrink-0">duly passed the</span></div>
+                        <div class="flex items-baseline gap-2"><span class="shrink-0">Secondary School Certificate (SSC) Examination in</span><span class="ssc-baseline flex-1 text-center" data-ssc-out="groupName"></span><span class="shrink-0">group and secured</span></div>
+                        <div class="flex items-baseline gap-2"><span class="shrink-0">G.P.A</span><span class="ssc-baseline min-w-[24mm] text-center" data-ssc-out="gpa"></span><span class="shrink-0">on a scale of 5.00.</span></div>
+                        <div class="flex items-baseline gap-2 pt-1"><span class="shrink-0">His/Her date of birth as recorded in his / her registration card is</span><span class="ssc-baseline flex-1" data-ssc-out="dobLine1"></span></div>
+                        <div class="flex items-baseline gap-2"><span class="ssc-baseline w-[55%]" data-ssc-out="dobLine2"></span></div>
+                      </div>
+                    </div>
+                    <div class="pt-6">
+                      <div class="flex justify-between items-end px-2 text-[14.5px] italic text-[#1f1c19]">
+                        <div><div class="font-semibold" data-ssc-out="placeName"></div><div>Date of Publication of Results : <span class="font-semibold not-italic" data-ssc-out="resultDate"></span></div></div>
+                        <div class="text-center min-w-[56mm]"><div class="border-b border-[#3c3631] mb-1 h-7"></div><div class="font-semibold" data-ssc-out="controllerLabel"></div></div>
+                      </div>
+                      <div class="text-center text-[11.5px] font-semibold text-[#992222] mt-4" data-ssc-out="noteText"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 7: BDRIS (STRICTLY 1 A4 PORTRAIT PAGE) -->
+          <div id="doc-bdris" class="doc-view hidden">
+            <div class="bdris-sheet">
+              <!-- Centered Color Watermark Layer -->
+              <div id="bdrisWmLayer" class="bdris-wm-layer">
+                <div class="bdris-wm-inner">
+                  <img id="bdrisWmImg" src="image_09fd9a.jpg" alt="BDRIS Color Watermark" onerror="this.style.display='none'; document.getElementById('bdrisWmSvg').style.display='block';" />
+                  <svg id="bdrisWmSvg" style="display:none;" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <path id="bdrisSealTopArc" d="M 88,260 A 172,172 0 1,1 432,260" />
+                      <path id="bdrisSealBottomArc" d="M 68,260 A 192,192 0 0,0 452,260" />
+                      <clipPath id="bdrisInnerDiskClip"><circle cx="260" cy="260" r="120" /></clipPath>
+                    </defs>
+                    <circle cx="260" cy="260" r="250" fill="var(--bdris-wm-color)" />
+                    <g id="bdrisWmRings"></g>
+                    <circle cx="260" cy="260" r="231" fill="none" stroke="#ffffff" stroke-width="2" />
+                    <circle cx="260" cy="260" r="144" fill="none" stroke="#ffffff" stroke-width="2.5" />
+                    <text fill="#ffffff" font-size="29" font-weight="700"><textPath href="#bdrisSealTopArc" startOffset="50%" text-anchor="middle">রেজিস্ট্রার জেনারেলের কার্যালয়</textPath></text>
+                    <text fill="#ffffff" font-size="25.5" font-weight="700"><textPath href="#bdrisSealBottomArc" startOffset="50%" text-anchor="middle">জন্ম ও মৃত্যু নিবন্ধন, স্থানীয় সরকার বিভাগ</textPath></text>
+                    <polygon fill="#ffffff" points="58,243 63,256 77,256 66,264 70,277 58,269 46,277 50,264 39,256 53,256" />
+                    <polygon fill="#ffffff" points="462,243 467,256 481,256 470,264 474,277 462,269 450,277 454,264 443,256 457,256" />
+                    <circle cx="260" cy="260" r="138" fill="#ffffff" stroke="#D91E26" stroke-width="5.5" />
+                    <g id="bdrisWmGreenDots"></g>
+                    <circle cx="260" cy="260" r="120" fill="#ffffff" stroke="#D91E26" stroke-width="2" />
+                    <g clip-path="url(#bdrisInnerDiskClip)">
+                      <g fill="none" stroke="#D91E26" stroke-width="3.2">
+                        <ellipse cx="260" cy="212" rx="76" ry="76" />
+                        <ellipse cx="260" cy="212" rx="50" ry="76" />
+                        <ellipse cx="260" cy="212" rx="24" ry="76" />
+                        <line x1="260" y1="136" x2="260" y2="288" />
+                        <path d="M 188,190 Q 260,214 332,190" />
+                      </g>
+                      <path fill="#D91E26" d="M 138,385 L 138,266 C 148,256 164,250 176,246 C 164,230 162,202 178,186 C 196,168 228,170 240,194 C 242,208 242,220 242,224 L 250,234 L 242,238 C 242,248 234,258 222,262 C 218,274 220,286 226,294 C 236,302 248,300 256,304 C 262,310 260,320 248,324 C 232,330 212,326 196,318 C 188,332 184,358 184,385 Z" />
+                      <path fill="#D91E26" d="M 382,385 L 382,258 C 372,248 358,242 346,238 C 356,220 356,194 342,178 C 326,162 298,164 286,186 C 278,200 280,214 284,224 L 276,234 L 284,240 C 286,254 294,264 308,268 C 314,282 312,298 302,310 C 292,322 282,336 280,356 L 280,385 Z" />
+                      <path fill="#D91E26" d="M 250,256 L 255,258 L 259,264 L 265,265 L 270,271 L 277,272 L 282,276 L 280,283 L 275,287 L 278,294 L 282,301 L 287,307 L 288,316 L 284,325 L 280,332 L 276,330 L 275,320 L 270,314 L 265,318 L 261,326 L 256,328 L 252,322 L 247,326 L 243,321 L 244,313 L 240,308 L 236,301 L 239,294 L 237,286 L 241,279 L 246,274 L 245,266 Z" />
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="bdris-content">
+                <div>
+                  <!-- Top Emblem -->
+                  <div class="flex justify-center mb-2">
+                    <div class="w-[74px] h-[74px] rounded-full bg-white flex items-center justify-center overflow-hidden">
+                      <img id="bdrisLogoImg" src="image_09f5dd.png" alt="Government of the People's Republic of Bangladesh" class="w-full h-full object-contain" onerror="this.style.display='none'; document.getElementById('bdrisLogoSvgFallback').style.display='block';" />
+                      <svg id="bdrisLogoSvgFallback" style="display:none;" viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                          <path id="bdGovTopArc" d="M 32,120 A 88,88 0 1,1 208,120" />
+                          <path id="bdGovBottomArc" d="M 32,120 A 88,88 0 0,0 208,120" />
+                        </defs>
+                        <circle cx="120" cy="120" r="114" fill="#FFFFFF" stroke="#008C45" stroke-width="6" />
+                        <circle cx="120" cy="120" r="73" fill="#ED1C24" />
+                        <text fill="#008C45" font-size="14.2" font-weight="700" font-family="'Inter', Arial, sans-serif"><textPath href="#bdGovTopArc" startOffset="50%" text-anchor="middle">GOVERNMENT OF THE PEOPLE'S REPUBLIC</textPath></text>
+                        <text fill="#008C45" font-size="15.5" font-weight="700" font-family="'Inter', Arial, sans-serif"><textPath href="#bdGovBottomArc" startOffset="50%" text-anchor="middle">OF BANGLADESH</textPath></text>
+                        <g fill="#ED1C24">
+                          <polygon points="34,132 36.2,138.2 42.8,138.2 37.5,142 39.5,148.2 34,144.5 28.5,148.2 30.5,142 25.2,138.2 31.8,138.2" />
+                          <polygon points="46,154 48.2,160.2 54.8,160.2 49.5,164 51.5,170.2 46,166.5 40.5,170.2 42.5,164 37.2,160.2 43.8,160.2" />
+                          <polygon points="206,132 208.2,138.2 214.8,138.2 209.5,142 211.5,148.2 206,144.5 200.5,148.2 202.5,142 197.2,138.2 203.8,138.2" />
+                          <polygon points="194,154 196.2,160.2 202.8,160.2 197.5,164 199.5,170.2 194,166.5 188.5,170.2 190.5,164 185.2,160.2 191.8,160.2" />
+                        </g>
+                        <path fill="#FFF200" d="M 103,72 L 109,75 L 114,82 L 122,84 L 128,90 L 138,91 L 146,96 L 143,105 L 136,110 L 140,119 L 146,128 L 153,136 L 154,148 L 149,159 L 144,168 L 139,165 L 138,153 L 132,144 L 124,149 L 119,159 L 113,162 L 108,154 L 101,159 L 96,153 L 97,143 L 91,135 L 86,126 L 90,117 L 88,107 L 93,98 L 99,92 L 98,81 Z" />
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- QR | Header | Barcode -->
+                  <div class="grid grid-cols-12 items-start gap-2 mb-6">
+                    <div class="col-span-3 flex flex-col items-start">
+                      <canvas id="bdrisQrCanvas" width="96" height="96" class="border border-slate-900 bg-white"></canvas>
+                      <span class="bdris-en text-[11px] tracking-widest text-slate-600 mt-1 pl-5" data-bdris-out="qrCodeLabel"></span>
+                    </div>
+                    <div class="col-span-6 text-center leading-snug">
+                      <div class="bdris-en text-[19px] font-bold text-slate-900">Government of the People's Republic of Bangladesh</div>
+                      <div class="bdris-en text-[13.2px] font-medium text-slate-800 mt-1" data-bdris-out="officeLine"></div>
+                      <div class="bdris-en text-[12.8px] font-medium text-slate-800 mt-0.5" data-bdris-out="consulateLine"></div>
+                      <div class="bdris-en text-[12.2px] text-slate-700 mt-0.5" data-bdris-out="cityCountryLine"></div>
+                      <div class="bdris-en text-[11.8px] text-slate-700 mt-0.5" data-bdris-out="ruleLine"></div>
+                      <div class="text-[16.5px] font-bold text-slate-900 mt-2.5">জন্ম নিবন্ধন সনদ / <span class="bdris-en">Birth Registration Certificate</span></div>
+                    </div>
+                    <div class="col-span-3 flex justify-end pt-2"><div class="bdris-barcode"></div></div>
+                  </div>
+
+                  <!-- Dates & BRN -->
+                  <div class="grid grid-cols-3 items-start text-[13.2px] mb-9">
+                    <div><div class="bdris-en text-slate-800">Date of Registration</div><div class="bdris-en font-semibold mt-0.5" data-bdris-out="regDate"></div></div>
+                    <div class="text-center"><div class="bdris-en text-slate-800">Birth Registration Number</div><div class="bdris-en text-[16px] font-bold tracking-wider mt-0.5" data-bdris-out="brn"></div></div>
+                    <div class="text-right"><div class="bdris-en text-slate-800">Date of Issuance</div><div class="bdris-en font-semibold mt-0.5" data-bdris-out="issueDate"></div></div>
+                  </div>
+
+                  <!-- Bilingual Fields -->
+                  <div class="bdris-grid-row">
+                    <span class="bdris-en text-slate-800">Date of Birth</span><span>:</span><span class="bdris-en font-semibold" data-bdris-out="dob"></span>
+                    <span class="bdris-en text-slate-800">Sex</span><span>:</span><span class="bdris-en font-semibold" data-bdris-out="sex"></span>
+                  </div>
+                  <div class="bdris-grid-row-single mb-8">
+                    <span class="bdris-en text-slate-800">In Word</span><span>:</span><span class="bdris-en font-semibold" data-bdris-out="dobWords"></span>
+                  </div>
+                  <div class="bdris-grid-row"><span>নাম</span><span>:</span><span class="font-semibold" data-bdris-out="nameBn"></span><span class="bdris-en text-slate-800">Name</span><span>:</span><span class="bdris-en font-semibold" data-bdris-out="nameEn"></span></div>
+                  <div class="bdris-grid-row"><span>মাতা</span><span>:</span><span class="font-semibold" data-bdris-out="motherBn"></span><span class="bdris-en text-slate-800">Mother</span><span>:</span><span class="bdris-en font-semibold" data-bdris-out="motherEn"></span></div>
+                  <div class="bdris-grid-row"><span>মাতার জাতীয়তা</span><span>:</span><span data-bdris-out="motherNatBn"></span><span class="bdris-en text-slate-800">Nationality</span><span>:</span><span class="bdris-en" data-bdris-out="motherNatEn"></span></div>
+                  <div class="bdris-grid-row"><span>পিতা</span><span>:</span><span class="font-semibold" data-bdris-out="fatherBn"></span><span class="bdris-en text-slate-800">Father</span><span>:</span><span class="bdris-en font-semibold" data-bdris-out="fatherEn"></span></div>
+                  <div class="bdris-grid-row"><span>পিতার জাতীয়তা</span><span>:</span><span data-bdris-out="fatherNatBn"></span><span class="bdris-en text-slate-800">Nationality</span><span>:</span><span class="bdris-en" data-bdris-out="fatherNatEn"></span></div>
+                  <div class="bdris-grid-row"><span>জন্মস্থান</span><span>:</span><span data-bdris-out="birthPlaceBn"></span><span class="bdris-en text-slate-800">Place of Birth</span><span>:</span><span class="bdris-en" data-bdris-out="birthPlaceEn"></span></div>
+                  <div class="bdris-grid-row"><span>স্থায়ী ঠিকানা</span><span>:</span><span class="whitespace-pre-line" data-bdris-out="addrBn"></span><span class="bdris-en text-slate-800">Permanent Address</span><span>:</span><span class="bdris-en whitespace-pre-line" data-bdris-out="addrEn"></span></div>
+                </div>
+
+                <!-- Signatures & Footer -->
+                <div class="pt-6 pb-1">
+                  <div class="flex justify-between items-start px-12 text-center text-[13.2px] text-slate-800">
+                    <div><div class="bdris-en font-semibold" data-bdris-out="leftSigTitle"></div><div class="bdris-en whitespace-pre-line text-[12px] mt-0.5 leading-snug" data-bdris-out="leftSigSub"></div></div>
+                    <div><div class="bdris-en font-semibold" data-bdris-out="rightSigTitle"></div><div class="bdris-en whitespace-pre-line text-[12px] mt-0.5 leading-snug" data-bdris-out="rightSigSub"></div></div>
+                  </div>
+                  <div class="bdris-en text-center text-[11px] text-slate-700 mt-8" data-bdris-out="footerNote"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 bg-slate-900 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none translate-y-2 z-50">
+    ফন্ট পরিবর্তন হয়েছে
+  </div>
+
+  <script>
+    function byId(id) { return document.getElementById(id); }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = byId('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    // Tab 1 Data
+    const DEFAULT_DATA = {
+      formCode: '(ইউপিজমনি ফরম- ৩)', topTitle: 'গণপ্রজাতন্ত্রী বাংলাদেশ', officeName: 'জন্ম ও মৃত্যু নিবন্ধকের কার্যালয়',
+      unionName: 'পূর্ব চিতোষী ইউনিয়ন পরিষদ', upazilaDistrict: 'শাহরাস্তি, চাঁদপুর', certTitle: 'জন্ম সনদ',
+      ruleLine: '[বিধি- ৯, জন্ম ও মৃত্যু নিবন্ধন (ইউনিয়ন পরিষদ) বিধিমালা, ২০০৬]', subLine: '(জন্ম নিবন্ধন বহি হইতে উদ্ধৃত)',
+      bookNo: '৮', regDate: '১৭-০৬-২০১৭', issueDate: '১৭-০৬-২০১৭', brn: '১৯৯২১৩১৯৫১৫১০৬০০৪',
+      personName: 'মামুন মিয়া', dob: '০১-০১-১৯৯২', dobWords: 'পহেলা জানুয়ারি উনিশ শত বিরানব্বই', gender: 'পুরুষ',
+      birthPlace: 'গ্রামঃ তেতৈশ্বর, ইউনিয়নঃ চিতোষী পূর্ব,\nউপজেলাঃ শাহরাস্তি, জেলাঃ চাঁদপুর।',
+      fatherName: 'নুরুল ইসলাম', fatherNationality: 'বাংলাদেশী', motherName: 'নুরজাহান', motherNationality: 'বাংলাদেশী',
+      permanentAddress: 'গ্রামঃ তেতৈশ্বর, পোঃ কাদরা,\nউপজেলাঃ শাহরাস্তি, জেলাঃ চাঁদপুর।',
+      leftSig: '(ইউপি সচিব - স্বাক্ষর ও সিল)', rightSig: '(নিবন্ধকের স্বাক্ষর ও নামসহ সীল)',
+      sealLabel: '(নিবন্ধকের কার্যালয়ের সীলমোহর)',
+      footnote: '* প্রথম চার অঙ্ক ব্যক্তির জন্ম সাল, পরবর্তী সাত অঙ্ক এরিয়া কোড ও শেষ ছয় অঙ্ক ধারা ক্রমিক।'
+    };
+    const EMPTY_DATA = Object.fromEntries(Object.keys(DEFAULT_DATA).map(k => [k, '']));
+
+    function buildGuillocheFallback() {
+      const group = byId('guillocheGroup');
+      if (!group) return;
+      const ns = 'http://www.w3.org/2000/svg';
+      for (let r = 0; r < 18; r++) {
+        const baseRadius = 40 + r * 12;
+        const amp = 4 + (r % 3) * 1.2;
+        let d = '';
+        for (let i = 0; i <= 180; i++) {
+          const theta = (i / 180) * Math.PI * 2;
+          const rad = baseRadius + amp * Math.sin(36 * theta + r * 0.25);
+          const x = (Math.cos(theta) * rad).toFixed(2);
+          const y = (Math.sin(theta) * rad).toFixed(2);
+          d += (i === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+        }
+        const path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', d + ' Z');
+        path.setAttribute('stroke-opacity', '0.32');
+        group.appendChild(path);
+      }
+    }
+
+    function renderBrnBoxes(value) {
+      const container = byId('brnBoxes');
+      if (!container) return;
+      container.innerHTML = '';
+      const chars = Array.from(value || '');
+      for (let i = 0; i < 17; i++) {
+        const box = document.createElement('div');
+        box.className = 'digit-box';
+        box.textContent = chars[i] || '';
+        container.appendChild(box);
+      }
+    }
+
+    function applyBirthData(data) {
+      document.querySelectorAll('[data-bind]').forEach(i => { i.value = data[i.getAttribute('data-bind')] ?? ''; });
+      document.querySelectorAll('[data-out]').forEach(e => { e.textContent = data[e.getAttribute('data-out')] ?? ''; });
+      renderBrnBoxes(data.brn);
+    }
+
+    document.querySelectorAll('[data-bind]').forEach(input => {
+      input.addEventListener('input', () => {
+        const key = input.getAttribute('data-bind');
+        if (key === 'brn') renderBrnBoxes(input.value);
+        else {
+          const out = document.querySelector(`[data-out="${key}"]`);
+          if (out) out.textContent = input.value;
+        }
+      });
+    });
+
+    byId('btnSample')?.addEventListener('click', () => { applyBirthData(DEFAULT_DATA); showToast('স্যাম্পল ডাটা লোড হয়েছে'); });
+    byId('btnReset')?.addEventListener('click', () => { applyBirthData(EMPTY_DATA); showToast('সব ফিল্ড খালি করা হয়েছে'); });
+
+    const wmToggle = byId('wmToggle');
+    const wmOpacity = byId('wmOpacity');
+    function updateWatermark() {
+      if (!wmToggle || !wmOpacity) return;
+      const pct = Number(wmOpacity.value);
+      byId('wmValueLabel').textContent = `${pct}%`;
+      document.documentElement.style.setProperty('--wm-opacity', (pct / 100).toString());
+      byId('watermarkLayer').style.display = wmToggle.checked ? 'flex' : 'none';
+    }
+    wmToggle?.addEventListener('change', updateWatermark);
+    wmOpacity?.addEventListener('input', updateWatermark);
+
+    const fontSelect = byId('fontSelect');
+    fontSelect?.addEventListener('change', () => {
+      document.documentElement.style.setProperty('--doc-font', fontSelect.value);
+      showToast('ফন্ট পরিবর্তন হয়েছে');
+    });
+
+    let activeTab = 'birth';
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        if (!target) return;
+        activeTab = target;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.className = 'tab-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition cursor-pointer';
+        });
+        btn.className = 'tab-btn active bg-blue-600 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl shadow-sm transition cursor-pointer';
+
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        byId(`panel-${target}`)?.classList.remove('hidden');
+
+        document.querySelectorAll('.doc-view').forEach(d => d.classList.add('hidden'));
+        byId(`doc-${target}`)?.classList.remove('hidden');
+
+        const printable = byId('printableArea');
+        if (printable) {
+          if (target === 'epi') {
+            printable.style.width = 'auto'; printable.style.minHeight = 'auto'; printable.style.padding = '0'; printable.style.background = 'transparent'; printable.style.boxShadow = 'none';
+          } else if (target === 'primary' || target === 'ssc') {
+            printable.style.width = '297mm'; printable.style.minHeight = '210mm'; printable.style.padding = '0'; printable.style.background = 'transparent'; printable.style.boxShadow = 'none';
+          } else if (target === 'bdris') {
+            printable.style.width = '210mm'; printable.style.minHeight = '297mm'; printable.style.padding = '0'; printable.style.background = '#ffffff'; printable.style.boxShadow = '0 12px 35px rgba(15, 23, 42, 0.14)';
+          } else {
+            printable.style.width = ''; printable.style.minHeight = ''; printable.style.padding = ''; printable.style.background = ''; printable.style.boxShadow = '';
+          }
+        }
+      });
+    });
+
+    function syncApplication() {
+      [['appDate','outAppDate'],['appTo','outAppTo'],['appSubject','outAppSubject'],['appBody','outAppBody'],['appFrom','outAppFrom']].forEach(([i,o]) => {
+        if (byId(i) && byId(o)) byId(o).textContent = byId(i).value;
+      });
+    }
+    ['appDate','appTo','appSubject','appBody','appFrom'].forEach(id => byId(id)?.addEventListener('input', syncApplication));
+
+    function syncCustom() {
+      if (byId('customTitle') && byId('outCustomTitle')) byId('outCustomTitle').textContent = byId('customTitle').value;
+      if (byId('customBody') && byId('outCustomBody')) byId('outCustomBody').textContent = byId('customBody').value;
+    }
+    ['customTitle','customBody'].forEach(id => byId(id)?.addEventListener('input', syncCustom));
+
+    function bindLogoUploader(inputId, imgId, svgId, label) {
+      const input = byId(inputId), img = byId(imgId), svg = byId(svgId);
+      if (!input || !img || !svg) return;
+      input.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          img.src = ev.target.result;
+          img.style.display = 'block';
+          svg.style.display = 'none';
+          showToast(`${label} আপলোড হয়েছে`);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Tab 4 EPI
+    const EPI_DEFAULT = { regNo:'২০২৬-০৪১২',regDate:'০১-০২-২০২৬',childName:'আরিয়ান ইসলাম',childGender:'ছেলে',dobDay:'১০',dobMonth:'০১',dobYear:'২০২৬',brn:'২০২৬১৩১৯৫১৫১০৯৮৭৬',motherName:'সাদিয়া আক্তার',fatherName:'রফিকুল ইসলাম',houseNo:'৪২',village:'তেতৈশ্বর',upazila:'শাহরাস্তি',district:'চাঁদপুর',unionZone:'পূর্ব চিতোষী',wardNo:'০৫',centerName:'তেতৈশ্বর কমিউনিটি ক্লিনিক',subBlock:'খ-২',workerName:'নাসরিন সুলতানা',workerMobile:'০১৭০০-০০০০০০',due1:'২১-০২-২০২৬',due2:'২১-০৩-২০২৬',due3:'১৮-০৪-২০২৬',due4:'০৭-১০-২০২৬',due5:'১০-০৪-২০২৭',given1:'২১-০২-২০২৬',given2:'',given3:'',given4:'',given5:'' };
+    function applyEpiData(d) {
+      document.querySelectorAll('[data-epi-bind]').forEach(i => { i.value = d[i.getAttribute('data-epi-bind')] ?? ''; });
+      document.querySelectorAll('[data-epi-out]').forEach(e => { e.textContent = d[e.getAttribute('data-epi-out')] ?? ''; });
+    }
+    document.querySelectorAll('[data-epi-bind]').forEach(i => i.addEventListener('input', () => {
+      const k = i.getAttribute('data-epi-bind');
+      document.querySelectorAll(`[data-epi-out="${k}"]`).forEach(e => { e.textContent = i.value; });
+    }));
+    byId('btnEpiSample')?.addEventListener('click', () => { applyEpiData(EPI_DEFAULT); showToast('ইপিআই স্যাম্পল লোড হয়েছে'); });
+    byId('btnEpiReset')?.addEventListener('click', () => { applyEpiData({}); showToast('ইপিআই রিসেট হয়েছে'); });
+    bindLogoUploader('epiLogoUpload','epiLogoImg','epiLogoSvgFallback','সরকারি লোগো');
+    bindLogoUploader('dghsLogoUpload','dghsLogoImg','dghsLogoSvgFallback','DGHS লোগো');
+    bindLogoUploader('epiFooterLogoUpload','epiFooterLogoImg','epiFooterLogoSvgFallback','EPI লোগো');
+    byId('btnEpiLogoReset')?.addEventListener('click', () => {
+      [['epiLogoUpload','epiLogoImg','epiLogoSvgFallback','bd_logo.png'],['dghsLogoUpload','dghsLogoImg','dghsLogoSvgFallback','dghs_logo.png'],['epiFooterLogoUpload','epiFooterLogoImg','epiFooterLogoSvgFallback','epi_logo.png']].forEach(([inp,img,svg,src]) => {
+        if (byId(inp)) byId(inp).value = '';
+        if (byId(img)) { byId(img).src = src; byId(img).style.display = 'block'; }
+        if (byId(svg)) byId(svg).style.display = 'none';
+      });
+    });
+    document.querySelectorAll('.epi-view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-epi-view');
+        document.querySelectorAll('.epi-view-btn').forEach(b => b.className = 'epi-view-btn bg-white text-slate-700 border border-slate-300 text-xs font-semibold py-1.5 rounded-lg cursor-pointer');
+        btn.className = 'epi-view-btn bg-blue-600 text-white text-xs font-semibold py-1.5 rounded-lg cursor-pointer';
+        byId('epi-front-sheet').style.display = (mode === 'both' || mode === 'front') ? 'grid' : 'none';
+        byId('epi-back-sheet').style.display = (mode === 'both' || mode === 'back') ? 'grid' : 'none';
+      });
+    });
+
+    // Tab 5 Primary
+    const PRIMARY_DEFAULT = { govLine:'গণপ্রজাতন্ত্রী বাংলাদেশ সরকার',ministryLine:'প্রাথমিক ও গণশিক্ষা মন্ত্রণালয়',directorateLine:'প্রাথমিক শিক্ষা অধিদপ্তর',schoolName:'সরকারি প্রাথমিক বিদ্যালয়, ফকিরহাট, বাগেরহাট।',estYear:'১৯৬০ খ্রি:',certDate:'২০-১২-২০২৬',serialNo:'০১/২০২৬',certTitle:'প্রত্যয়নপত্র',studentName:'মোঃ তানভীর আহমেদ',fatherName:'মোঃ কামরুল ইসলাম',motherName:'মোছাঃ সালমা বেগম',dob:'১৫-০৫-২০১০',rollNo:'০৫',academicYear:'২০২০',className:'৫ম',evalLine:'তার ৫ম শ্রেণির শিখন মূল্যায়ন সন্তোষজনক।',wishLine:'আমি তার সর্বাঙ্গীন সাফল্য কামনা করি।',promoLine:'সে পরবর্তী শ্রেণিতে উত্তীর্ণ হওয়ার যোগ্য।',leftSigTitle:'স্বাক্ষর',leftSigRole:'শ্রেণি শিক্ষক',sealLabel:'সীল',rightSigTitle:'স্বাক্ষর',rightSigRole:'প্রধান শিক্ষক' };
+    function applyPrimaryData(d) {
+      document.querySelectorAll('[data-primary-bind]').forEach(i => { i.value = d[i.getAttribute('data-primary-bind')] ?? ''; });
+      document.querySelectorAll('[data-primary-out]').forEach(e => { e.textContent = d[e.getAttribute('data-primary-out')] ?? ''; });
+    }
+    document.querySelectorAll('[data-primary-bind]').forEach(i => i.addEventListener('input', () => {
+      const k = i.getAttribute('data-primary-bind');
+      document.querySelectorAll(`[data-primary-out="${k}"]`).forEach(e => { e.textContent = i.value; });
+    }));
+    byId('btnPrimarySample')?.addEventListener('click', () => { applyPrimaryData(PRIMARY_DEFAULT); showToast('প্রত্যয়নপত্র স্যাম্পল লোড হয়েছে'); });
+    byId('btnPrimaryReset')?.addEventListener('click', () => { applyPrimaryData({}); showToast('প্রত্যয়নপত্র রিসেট হয়েছে'); });
+    bindLogoUploader('primaryLogoUpload','primaryLogoImg','primaryLogoSvgFallback','সরকারি লোগো');
+    bindLogoUploader('primaryWmUpload','primaryWmImg','primaryWmSvg','ওয়াটারমার্ক');
+    function updatePrimaryWatermark() {
+      const pct = Number(byId('primaryWmOpacity')?.value || 24);
+      const scale = Number(byId('primaryWmSize')?.value || 85);
+      const mm = Math.round((105 * scale) / 100);
+      byId('primaryWmValueLabel').textContent = `${pct}%`;
+      byId('primaryWmSizeLabel').textContent = `${scale}% (${mm}mm)`;
+      document.documentElement.style.setProperty('--primary-wm-opacity', (pct / 100).toString());
+      document.documentElement.style.setProperty('--primary-wm-size', `${mm}mm`);
+      byId('primaryWmLayer').style.display = byId('primaryWmToggle')?.checked ? 'flex' : 'none';
+    }
+    ['primaryWmToggle','primaryWmOpacity','primaryWmSize'].forEach(id => byId(id)?.addEventListener('input', updatePrimaryWatermark));
+    byId('primaryWmToggle')?.addEventListener('change', updatePrimaryWatermark);
+
+    // Tab 6 SSC
+    const SSC_DEFAULT = { boardName:'BOARD OF INTERMEDIATE AND SECONDARY EDUCATION, DHAKA',countryName:'BANGLADESH',serialPrefix:'DBS',serialNo:'5176476',codePrefix:'DBCSC',codeNo:'15125528',regNo:'1210739722 / 2013',examTitle:'SECONDARY SCHOOL CERTIFICATE EXAMINATION,',examYear:'2015',studentName:'Syadul Basher Mubin',fatherName:'Mohammed Abdur Rouf',motherName:'Gulshan Ara Yasmin Lata',schoolName:'Daffodil International School',rollCenter:'Tangail',rollNo:'14 04 02',groupName:'Science',gpa:'5.00',dobLine1:'Twenty First February',dobLine2:'Nineteen Hundred And Ninety Nine.',placeName:'Dhaka',resultDate:'May 30, 2015.',controllerLabel:'Controller of Examinations',noteText:'Note : This Certificate is issued without any alteration or erasure.' };
+    function applySscData(d) {
+      document.querySelectorAll('[data-ssc-bind]').forEach(i => { i.value = d[i.getAttribute('data-ssc-bind')] ?? ''; });
+      document.querySelectorAll('[data-ssc-out]').forEach(e => { e.textContent = d[e.getAttribute('data-ssc-out')] ?? ''; });
+    }
+    document.querySelectorAll('[data-ssc-bind]').forEach(i => i.addEventListener('input', () => {
+      const k = i.getAttribute('data-ssc-bind');
+      document.querySelectorAll(`[data-ssc-out="${k}"]`).forEach(e => { e.textContent = i.value; });
+    }));
+    byId('btnSscSample')?.addEventListener('click', () => { applySscData(SSC_DEFAULT); showToast('SSC স্যাম্পল লোড হয়েছে'); });
+    byId('btnSscReset')?.addEventListener('click', () => { applySscData({}); showToast('SSC রিসেট হয়েছে'); });
+    bindLogoUploader('sscLogoUpload','sscLogoImg','sscLogoSvgFallback','বোর্ড লোগো');
+    function updateSscWatermark() {
+      const pct = Number(byId('sscWmOpacity')?.value || 14);
+      byId('sscWmValueLabel').textContent = `${pct}%`;
+      document.documentElement.style.setProperty('--ssc-wm-opacity', (pct / 100).toString());
+      byId('sscWmLayer').style.display = byId('sscWmToggle')?.checked ? 'block' : 'none';
+    }
+    byId('sscWmToggle')?.addEventListener('change', updateSscWatermark);
+    byId('sscWmOpacity')?.addEventListener('input', updateSscWatermark);
+
+    // Tab 7 BDRIS
+    const BDRIS_DEFAULT = { qrCodeLabel:'ZZIQH',officeLine:'Office of the Registrar, Birth and Death Registration',consulateLine:'Bangladesh Consulate General Dubai',cityCountryLine:'Dubai,UAE',ruleLine:'(Rule 9, 10)',regDate:'07/01/2015',brn:'19690005661250040',issueDate:'07/01/2015',dob:'15-06-1969',sex:'Male',dobWords:'Fifteen June Nineteen Hundred Sixty Nine',nameBn:'শাহজাহান',nameEn:'Shajahan',motherBn:'জিন্নাতুন নেছা',motherEn:'Zinnatun Nesa',motherNatBn:'বাংলাদেশী',motherNatEn:'Bangladeshi',fatherBn:'ছেরাজুল হক',fatherEn:'Serajul Hoque',fatherNatBn:'বাংলাদেশী',fatherNatEn:'Bangladeshi',birthPlaceBn:'কুমিল্লা, বাংলাদেশ',birthPlaceEn:'Cumilla, Bangladesh',addrBn:'সিরামপুর, কান্দিরপাড়,\nলাকসাম, কুমিল্লা।',addrEn:'Serampur, Kandirpar, Laksam\nCumilla.',leftSigTitle:'Seal & Signature',leftSigSub:'Assistant to Registrar\n(Preparation, Verification)',rightSigTitle:'Seal & Signature',rightSigSub:'Registrar',footerNote:'This certificate is generated from bdris.gov.bd, and to verify this certificate, please scan the above QR Code & Bar Code.' };
+    function drawBdrisQr(seed) {
+      const canvas = byId('bdrisQrCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const size = 21, cell = canvas.width / size;
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const drawFinder = (r0, c0) => {
+        ctx.fillStyle = '#111827'; ctx.fillRect(c0*cell, r0*cell, 7*cell, 7*cell);
+        ctx.fillStyle = '#ffffff'; ctx.fillRect((c0+1)*cell, (r0+1)*cell, 5*cell, 5*cell);
+        ctx.fillStyle = '#111827'; ctx.fillRect((c0+2)*cell, (r0+2)*cell, 3*cell, 3*cell);
+      };
+      drawFinder(0,0); drawFinder(0,size-7); drawFinder(size-7,0);
+      let h = 2166136261;
+      for (let i=0;i<(seed||'BDRIS').length;i++) { h ^= seed.charCodeAt(i); h = Math.imul(h,16777619); }
+      ctx.fillStyle = '#111827';
+      for (let r=0;r<size;r++) for (let c=0;c<size;c++) {
+        if ((r<8&&c<8)||(r<8&&c>=size-8)||(r>=size-8&&c<8)) continue;
+        if (((h^(r*31+c*17))>>>0)%7 < 3) ctx.fillRect(c*cell, r*cell, cell, cell);
+      }
+    }
+    function buildBdrisWatermarkRings() {
+      const g = byId('bdrisWmRings');
+      if (g) {
+        g.innerHTML = '';
+        for (let i=0;i<120;i++) {
+          const l = document.createElementNS('http://www.w3.org/2000/svg','line');
+          l.setAttribute('x1','260'); l.setAttribute('y1','14'); l.setAttribute('x2','260'); l.setAttribute('y2','27');
+          l.setAttribute('stroke','#ffffff'); l.setAttribute('stroke-width','2.1');
+          l.setAttribute('transform',`rotate(${(i*360)/120} 260 260)`);
+          g.appendChild(l);
+        }
+      }
+      const dots = byId('bdrisWmGreenDots');
+      if (dots) {
+        dots.innerHTML = '';
+        for (let i=0;i<48;i++) {
+          const a = (i/48)*Math.PI*2;
+          const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+          c.setAttribute('cx',(260+Math.cos(a)*129).toFixed(2));
+          c.setAttribute('cy',(260+Math.sin(a)*129).toFixed(2));
+          c.setAttribute('r','3.3'); c.setAttribute('fill','var(--bdris-wm-color)');
+          dots.appendChild(c);
+        }
+      }
+    }
+    function applyBdrisData(d) {
+      document.querySelectorAll('[data-bdris-bind]').forEach(i => { i.value = d[i.getAttribute('data-bdris-bind')] ?? ''; });
+      document.querySelectorAll('[data-bdris-out]').forEach(e => { e.textContent = d[e.getAttribute('data-bdris-out')] ?? ''; });
+      drawBdrisQr(`${d.brn||''}|${d.qrCodeLabel||''}`);
+    }
+    document.querySelectorAll('[data-bdris-bind]').forEach(i => i.addEventListener('input', () => {
+      const k = i.getAttribute('data-bdris-bind');
+      document.querySelectorAll(`[data-bdris-out="${k}"]`).forEach(e => { e.textContent = i.value; });
+      if (k === 'brn' || k === 'qrCodeLabel') {
+        const brn = byId('bdrisFormFields')?.querySelector('[data-bdris-bind="brn"]')?.value || '';
+        const qr = byId('bdrisFormFields')?.querySelector('[data-bdris-bind="qrCodeLabel"]')?.value || '';
+        drawBdrisQr(`${brn}|${qr}`);
+      }
+    }));
+    byId('btnBdrisSample')?.addEventListener('click', () => { applyBdrisData(BDRIS_DEFAULT); showToast('BDRIS স্যাম্পল লোড হয়েছে'); });
+    byId('btnBdrisReset')?.addEventListener('click', () => { applyBdrisData({}); showToast('BDRIS রিসেট হয়েছে'); });
+    bindLogoUploader('bdrisLogoUpload','bdrisLogoImg','bdrisLogoSvgFallback','উপরের লোগো');
+    bindLogoUploader('bdrisWmUpload','bdrisWmImg','bdrisWmSvg','ওয়াটারমার্ক');
+    byId('btnBdrisLogoReset')?.addEventListener('click', () => {
+      if (byId('bdrisLogoUpload')) byId('bdrisLogoUpload').value = '';
+      if (byId('bdrisLogoImg')) { byId('bdrisLogoImg').src = 'image_09f5dd.png'; byId('bdrisLogoImg').style.display = 'block'; }
+      if (byId('bdrisLogoSvgFallback')) byId('bdrisLogoSvgFallback').style.display = 'none';
+    });
+    byId('btnBdrisWmReset')?.addEventListener('click', () => {
+      if (byId('bdrisWmUpload')) byId('bdrisWmUpload').value = '';
+      if (byId('bdrisWmImg')) { byId('bdrisWmImg').src = 'image_09fd9a.jpg'; byId('bdrisWmImg').style.display = 'block'; }
+      if (byId('bdrisWmSvg')) byId('bdrisWmSvg').style.display = 'none';
+    });
+    function updateBdrisWatermark() {
+      const pct = Number(byId('bdrisWmOpacity')?.value || 24);
+      byId('bdrisWmValueLabel').textContent = `${pct}%`;
+      document.documentElement.style.setProperty('--bdris-wm-opacity', (pct / 100).toString());
+      if (byId('bdrisWmColor')) document.documentElement.style.setProperty('--bdris-wm-color', byId('bdrisWmColor').value);
+      byId('bdrisWmLayer').style.display = byId('bdrisWmToggle')?.checked ? 'flex' : 'none';
+    }
+    ['bdrisWmToggle','bdrisWmOpacity','bdrisWmColor'].forEach(id => byId(id)?.addEventListener('input', updateBdrisWatermark));
+    byId('bdrisWmToggle')?.addEventListener('change', updateBdrisWatermark);
+
+    byId('btnPrint')?.addEventListener('click', () => window.print());
+    byId('btnDoc')?.addEventListener('click', () => {
+      try {
+        const activeView = byId(`doc-${activeTab}`);
+        if (!activeView) return;
+        const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8" /></head><body>${activeView.innerHTML}</body></html>`;
+        const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${activeTab}-document.doc`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Word (.doc) সেভ হয়েছে');
+      } catch (_) {
+        showToast('এক্সপোর্টে সমস্যা হয়েছে');
+      }
+    });
+
+    // Init
+    buildGuillocheFallback();
+    buildBdrisWatermarkRings();
+    applyBirthData(DEFAULT_DATA);
+    applyEpiData(EPI_DEFAULT);
+    applyPrimaryData(PRIMARY_DEFAULT);
+    applySscData(SSC_DEFAULT);
+    applyBdrisData(BDRIS_DEFAULT);
+    syncApplication();
+    syncCustom();
+    updateWatermark();
+    updatePrimaryWatermark();
+    updateSscWatermark();
+    updateBdrisWatermark();
+  </script>
+</body>
+</html>
